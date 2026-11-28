@@ -187,10 +187,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 }
 
 /* работы */
-.works{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding:0 var(--pad) 8px;scrollbar-width:thin}
-.works figure{margin:0;flex:0 0 auto;scroll-snap-align:start;background:#fff}
-.works img{height:clamp(240px,42vh,420px);width:auto;max-width:none}
-.works figcaption{padding-top:6px;font-size:12px;color:var(--muted)}
 
 /* привилегии */
 .perks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -221,10 +217,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .academy-film{margin:0;background:#141414;color:#fff}
 .academy-film video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#141414}
 .academy-film figcaption{padding:10px 16px;font-size:13px}
-.hero{background:#f6f4f1}
+.hero{background:var(--ac-ivory)}
 .hero-g{align-items:center}
 .hero-g .lead{background:transparent}
-#project{background:#f6f4f1}
+#project{background:var(--ac-ivory)}
 .cb>img{width:min(100%,350px);max-height:280px;object-fit:cover;margin-bottom:12px}
 @media(max-width:1399px){html{scroll-padding-top:78px}}
 @media(max-width:550px){.mast{font-size:clamp(28px,10vw,48px)}.hero-cta .btn{padding:0 14px}.tpanel .meter span{font-size:13px}}
@@ -234,6 +230,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/aldo-coppola-home-review/_ac/tokens.css">
 <link rel="stylesheet" href="/aldo-coppola-home-review/_ac/site.css">
+<link rel="stylesheet" href="/aldo-coppola-home-review/_ac/editorial.css">
+<script src="/aldo-coppola-home-review/_ac/editorial.js" defer></script>
+<link rel="stylesheet" href="academy-editorial.css">
 <link rel="stylesheet" href="/aldo-coppola-home-review/_ac/align.css">
 </head>
 <body>
@@ -254,20 +253,20 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <div class="wrap">
         <span class="nm">Академия<small>Aldo Coppola · Россия</small></span>
     <nav aria-label="Разделы">
-      <a href="#project">Accademia Project</a><a href="#treningi">Тренинги</a><a href="#podbor">Подбор курса</a><a href="#prepodavateli">Преподаватели</a>
+      <a href="#project">Accademia Project</a><a href="#treningi">Тренинги</a><a href="#podbor">Подбор курса</a><a href="#prepodavateli">Преподаватели</a><a href="#kalendari">Календари</a>
     </nav>
     <a class="btn" href="#kontakty">Записаться</a>
   </div>
 </header>
 
 <main>
-<section class="hero">
+<section class="hero" data-editorial-reveal>
   <div class="wrap">
     <nav class="crumbs" aria-label="Хлебные крошки"><a href="../">Главная</a><span>/</span><span>Академия</span></nav>
     
-    <h1 class="mast"><span>Академия</span> <em>Aldo&nbsp;Coppola</em></h1>
     <div class="hero-g">
       <div>
+        <h1 class="mast"><span>Академия</span> <em>Aldo&nbsp;Coppola</em></h1>
         <p class="lead">Итальянские техники стрижки, окрашивания и укладки — для парикмахеров, которые хотят работать в философии Aldo Coppola. Учат арт-директора из Италии и стилисты, прошедшие обучение в Милане.</p>
         <div class="hero-cta"><a class="btn" href="#project">Accademia Project</a><a class="btn ghost" href="#treningi">Тренинги и цены</a></div>
       </div>
@@ -275,13 +274,46 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         <video controls playsinline preload="none" poster="media/o-live-stage.webp" aria-label="Видео Академии Aldo Coppola">
           <source src="media/landing.m4v" type="video/mp4">
         </video>
-        <figcaption>Академия Aldo Coppola</figcaption>
+        <figcaption>Видео Академии Aldo Coppola</figcaption>
       </figure>
     </div>
   </div>
 </section>
 
-<section class="sec" aria-labelledby="kak-h" style="padding-top:0">
+<section class="academy-archive" id="kalendari" aria-labelledby="academy-art-h">
+  <div class="wrap academy-archive-head">
+    <div><p class="k">Календари Aldo Coppola</p><h2 id="academy-art-h">Стрижка, цвет и форма в кадре</h2></div>
+    <a class="link" href="/aldo-coppola-home-review/o-brende/art/">Открыть весь архив</a>
+  </div>
+  <div class="editorial-rail academy-calendar-rail" data-editorial-rail>
+      <div class="editorial-controls">
+        <output aria-label="Положение в галерее"></output>
+        <button type="button" data-rail-prev aria-controls="academy-calendars" aria-label="Предыдущий кадр">←</button>
+        <button type="button" data-rail-next aria-controls="academy-calendars" aria-label="Следующий кадр">→</button>
+      </div>
+      <div class="editorial-track" id="academy-calendars" tabindex="0" role="region" aria-label="Фотографии из календарей Aldo Coppola">
+        <figure><div class="academy-photo"><img src="/aldo-coppola-home-review/o-brende/media/ninfa-ottobre.webp" alt="Арт-календарь Aldo Coppola, Ninfa · 2003, октябрь" loading="lazy" decoding="async"></div><figcaption>Ninfa · 2003, октябрь</figcaption></figure>
+        <figure><div class="academy-photo"><img src="/aldo-coppola-home-review/o-brende/art/media/art-11.webp" alt="Арт-календарь Aldo Coppola, Diva · 1996" loading="lazy" decoding="async"></div><figcaption>Diva · 1996</figcaption></figure>
+        <figure><div class="academy-photo"><img src="/aldo-coppola-home-review/o-brende/media/ninfa-gennaio.webp" alt="Арт-календарь Aldo Coppola, Ninfa · 2003, январь" loading="lazy" decoding="async"></div><figcaption>Ninfa · 2003, январь</figcaption></figure>
+        <figure><div class="academy-photo"><img src="/aldo-coppola-home-review/o-brende/art/media/art-03.webp" alt="Арт-календарь Aldo Coppola, Kiss Me · 2005" loading="lazy" decoding="async"></div><figcaption>Kiss Me · 2005</figcaption></figure>
+        <figure><div class="academy-photo"><img src="/aldo-coppola-home-review/o-brende/media/ganesh-dicembre.webp" alt="Арт-календарь Aldo Coppola, Ganesh · 1997, декабрь" loading="lazy" decoding="async"></div><figcaption>Ganesh · 1997, декабрь</figcaption></figure>
+        <figure><div class="academy-photo"><img src="/aldo-coppola-home-review/o-brende/art/media/art-09.webp" alt="Арт-календарь Aldo Coppola, Календарь · 1998" loading="lazy" decoding="async"></div><figcaption>Календарь · 1998</figcaption></figure>
+        <figure><div class="academy-photo"><img src="/aldo-coppola-home-review/o-brende/media/ninfa-aprile.webp" alt="Арт-календарь Aldo Coppola, Ninfa · 2003, апрель" loading="lazy" decoding="async"></div><figcaption>Ninfa · 2003, апрель</figcaption></figure>
+        <figure><div class="academy-photo"><img src="/aldo-coppola-home-review/o-brende/art/media/art-13.webp" alt="Арт-календарь Aldo Coppola, Portraits · 1994" loading="lazy" decoding="async"></div><figcaption>Portraits · 1994</figcaption></figure>
+        <figure><div class="academy-photo"><img src="/aldo-coppola-home-review/o-brende/media/ninfa-maggio.webp" alt="Арт-календарь Aldo Coppola, Ninfa · 2003, май" loading="lazy" decoding="async"></div><figcaption>Ninfa · 2003, май</figcaption></figure>
+        <figure><div class="academy-photo"><img src="/aldo-coppola-home-review/o-brende/art/media/art-02.webp" alt="Арт-календарь Aldo Coppola, Minervae · 2006" loading="lazy" decoding="async"></div><figcaption>Minervae · 2006</figcaption></figure>
+        <figure><div class="academy-photo"><img src="/aldo-coppola-home-review/o-brende/media/ninfa-luglio.webp" alt="Арт-календарь Aldo Coppola, Ninfa · 2003, июль" loading="lazy" decoding="async"></div><figcaption>Ninfa · 2003, июль</figcaption></figure>
+        <figure><div class="academy-photo"><img src="/aldo-coppola-home-review/o-brende/art/media/art-08.webp" alt="Арт-календарь Aldo Coppola, No Time · 1999" loading="lazy" decoding="async"></div><figcaption>No Time · 1999</figcaption></figure>
+        <figure><div class="academy-photo"><img src="/aldo-coppola-home-review/o-brende/media/ganesh-aprile.webp" alt="Арт-календарь Aldo Coppola, Ganesh · 1997, апрель" loading="lazy" decoding="async"></div><figcaption>Ganesh · 1997, апрель</figcaption></figure>
+        <figure><div class="academy-photo"><img src="/aldo-coppola-home-review/o-brende/media/ninfa-marzo.webp" alt="Арт-календарь Aldo Coppola, Ninfa · 2003, март" loading="lazy" decoding="async"></div><figcaption>Ninfa · 2003, март</figcaption></figure>
+        <figure><div class="academy-photo"><img src="/aldo-coppola-home-review/o-brende/art/media/art-00.webp" alt="Арт-календарь Aldo Coppola, No Place · 2010" loading="lazy" decoding="async"></div><figcaption>No Place · 2010</figcaption></figure>
+        <figure><div class="academy-photo"><img src="/aldo-coppola-home-review/o-brende/media/ninfa-dicembre.webp" alt="Арт-календарь Aldo Coppola, Ninfa · 2003, декабрь" loading="lazy" decoding="async"></div><figcaption>Ninfa · 2003, декабрь</figcaption></figure>
+      </div>
+      <div class="editorial-scan" aria-hidden="true"></div>
+    </div>
+</section>
+
+<section class="sec" aria-labelledby="kak-h">
   <div class="wrap">
     <div class="sec-h"><div><p class="k">Как учат</p><h2 id="kak-h">Как проходит обучение</h2></div>
       <p>Техники показывают и отрабатывают на манекенах: так вы осваиваете оригинальную форму стрижки, окрашивания и укладки и можете повторять её самостоятельно после обучения. По окончании каждого курса выдаётся сертификат Международной Академии Aldo Coppola в России.</p></div>
@@ -431,8 +463,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <section class="sec" aria-labelledby="w-h" style="padding-top:0">
   <div class="wrap">
     <div class="sec-h"><div><p class="k">Работы</p><h2 id="w-h">Почерк <em>Aldo&nbsp;Coppola</em></h2></div><p>Стрижки, цвет и укладки из коллекций бренда и мастер-классов Академии. Листайте вправо.</p></div>
-    <div class="works" tabindex="0" role="region" aria-label="Работы мастеров Aldo Coppola, листается вправо">
-      <figure><img src="media/c-4.webp" alt="Длинные волосы с мягкой чёлкой, чёрно-белый кадр" loading="lazy" width="1400" height="1298"><figcaption>Коллекция Aldo Coppola</figcaption></figure>
+    <div class="editorial-rail academy-works" data-editorial-rail>
+      <div class="editorial-controls">
+        <output aria-label="Положение в галерее"></output>
+        <button type="button" data-rail-prev aria-controls="academy-works" aria-label="Предыдущий кадр">←</button>
+        <button type="button" data-rail-next aria-controls="academy-works" aria-label="Следующий кадр">→</button>
+      </div>
+      <div class="editorial-track" id="academy-works" tabindex="0" role="region" aria-label="Работы Академии Aldo Coppola">
+<figure><img src="media/c-4.webp" alt="Длинные волосы с мягкой чёлкой, чёрно-белый кадр" loading="lazy" width="1400" height="1298"><figcaption>Коллекция Aldo Coppola</figcaption></figure>
       <figure><img src="media/o-cut-acc.webp" alt="Стрижка с фирменным аксессуаром Aldo Coppola" loading="lazy"><figcaption>Стрижка на аксессуаре</figcaption></figure>
       <figure><img src="media/c-7.webp" alt="Короткая объёмная стрижка, чёрно-белый кадр" loading="lazy"><figcaption>Короткая форма</figcaption></figure>
       <figure><img src="media/c-5.webp" alt="Окрашивание на аксессуаре: пряди разложены на диске" loading="lazy"><figcaption>Окрашивание на аксессуаре</figcaption></figure>
@@ -442,6 +480,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <figure><img src="media/o-cut-acc-2.webp" alt="Окрашивание на фирменном аксессуаре" loading="lazy"><figcaption>Цвет на аксессуаре</figcaption></figure>
       <figure><img src="media/c-9.webp" alt="Мужская стрижка, портрет" loading="lazy"><figcaption>Мужская стрижка</figcaption></figure>
       <figure><img src="media/c-8.webp" alt="Длинные локоны, чёрно-белый портрет" loading="lazy"><figcaption>Локоны</figcaption></figure>
+      </div>
+      <div class="editorial-scan" aria-hidden="true"></div>
     </div>
   </div>
 </section>

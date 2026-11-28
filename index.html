@@ -687,27 +687,13 @@ address{font-style:normal}
 }
 @media (max-width:420px){.sal-s{font-size:13px}}
 
-/* ===== Деликатное движение: мазок логотипа и красная линия =====
+/* ===== Мазок логотипа и контуры изображений =====
    Без JS и при prefers-reduced-motion всё видно сразу в конечном виде.
    Выключить: window.AC_FX='off' до скрипта страницы. */
 @property --p{syntax:'<angle>';inherits:false;initial-value:360deg}
-.ring{--p:360deg;display:block;aspect-ratio:1/.993;background:url(media/ring.webp) center/contain no-repeat;
-  -webkit-mask:conic-gradient(from 32deg,#000 var(--p),transparent 0);mask:conic-gradient(from 32deg,#000 var(--p),transparent 0)}
-.fx .ring:not(.in){--p:0deg}
-.fx .ring{transition:--p 2.4s cubic-bezier(.65,0,.25,1)}
 .fx .logo img{-webkit-mask:conic-gradient(from 32deg,#000 var(--p),transparent 0);mask:conic-gradient(from 32deg,#000 var(--p),transparent 0);animation:paint 1.6s .2s cubic-bezier(.65,0,.25,1) both}
 .fx .ach-logo img{-webkit-mask:conic-gradient(from 32deg,#000 var(--p),transparent 0);mask:conic-gradient(from 32deg,#000 var(--p),transparent 0);animation:paint 1.6s .2s cubic-bezier(.65,0,.25,1) both}
 @keyframes paint{from{--p:0deg}to{--p:360deg}}
-.stamp{position:relative;width:min(240px,52vw);aspect-ratio:1;margin-top:clamp(28px,4vw,48px);display:grid;place-items:center}
-.stamp .ring{position:absolute;inset:0}
-.stamp p{position:relative;text-align:center;font-family:var(--serif);line-height:1}
-.stamp b{display:block;font-weight:500;font-size:clamp(64px,7vw,92px)}
-.stamp span{display:block;margin-top:6px;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
-.scribble{position:relative;white-space:nowrap}
-.scribble svg{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.36em;overflow:visible;pointer-events:none}
-.scribble path{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.fx .scribble path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s .3s cubic-bezier(.65,0,.25,1)}
-.fx .scribble.in path{stroke-dashoffset:0}
 .outline{position:absolute;inset:-9px;width:calc(100% + 18px);height:calc(100% + 18px);overflow:visible;pointer-events:none;z-index:2}
 .outline path{fill:none;stroke:var(--red);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .fx .outline path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.65,0,.25,1)}
@@ -831,6 +817,8 @@ address{font-style:normal}
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/aldo-coppola-home-review/_ac/tokens.css">
 <link rel="stylesheet" href="/aldo-coppola-home-review/_ac/site.css">
+<link rel="stylesheet" href="/aldo-coppola-home-review/_ac/home-font.css">
+<link rel="stylesheet" href="/aldo-coppola-home-review/_ac/home.css">
 <link rel="stylesheet" href="/aldo-coppola-home-review/_ac/align.css">
 </head>
 
@@ -886,8 +874,7 @@ address{font-style:normal}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <p class="eyebrow">Новости</p>
-        <h2 id="news-h">События и&nbsp;новости Aldo&nbsp;Coppola</h2>
+        <h2 id="news-h">Новости</h2>
       </div>
       <div class="car-nav">
         <a class="link" href="/aldo-coppola-home-review/news/">Все новости</a>
@@ -899,42 +886,42 @@ address{font-style:normal}
 
   <div class="car" id="newsCar" tabindex="0" role="region" aria-label="Лента новостей, листается вправо">
     <article class="news">
-      <div class="news-media"><img src="https://aldocoppola.ru/upload/iblock/66f/66f159dfe4465f6e127aaca04193bbff.png" alt="Aldo Coppola — партнёр Клуба Привилегий Кофемании" loading="lazy"></div>
+      <div class="news-media"><img src="/aldo-coppola-home-review/media/news/6182.webp" alt="Aldo Coppola — партнёр Клуба Привилегий Кофемании" loading="lazy"></div>
       <time datetime="2026-08-12">12 августа 2026</time>
       <h3><a href="https://aldocoppola.ru/news/6182/">Сеть Aldo Coppola стала новым партнёром Клуба Привилегий Кофемании</a></h3>
     </article>
     <article class="news">
-      <div class="news-media"><img src="https://aldocoppola.ru/upload/iblock/71b/71b84843e2926823ecd63d8ff41946bd.png" alt="Тенденции в стрижках и окрашиваниях весна/лето 2026" loading="lazy"></div>
+      <div class="news-media"><img src="/aldo-coppola-home-review/media/news/6181.webp" alt="Тенденции в стрижках и окрашиваниях весна/лето 2026" loading="lazy"></div>
       <time datetime="2026-02-22">22 февраля 2026</time>
       <h3><a href="/aldo-coppola-home-review/news/6181/">Новые тенденции в стрижках и окрашиваниях весна/лето 2026</a></h3>
     </article>
     <article class="news">
-      <div class="news-media"><img src="https://aldocoppola.ru/upload/iblock/5e4/5e47ca854e40c68a67c046312aafdbe3.png" alt="Дни натуральной красоты Infusion в Aldo Coppola" loading="lazy"></div>
+      <div class="news-media"><img src="/aldo-coppola-home-review/media/news/6179.webp" alt="Дни натуральной красоты Infusion в Aldo Coppola" loading="lazy"></div>
       <time datetime="2025-12-25">25 декабря 2025</time>
       <h3><a href="/aldo-coppola-home-review/news/6179/">Дни натуральной красоты Infusion в Aldo Coppola</a></h3>
     </article>
     <article class="news">
-      <div class="news-media"><img src="https://aldocoppola.ru/upload/iblock/c01/c01d67fb915515fb1ab16cde65762dd7.jpg" alt="Показ коллекции New Renaissance модного дома YANA" loading="lazy"></div>
+      <div class="news-media"><img src="/aldo-coppola-home-review/media/news/6180.webp" alt="Показ коллекции New Renaissance модного дома YANA" loading="lazy"></div>
       <time datetime="2025-12-03">3 декабря 2025</time>
       <h3><a href="/aldo-coppola-home-review/news/6180/">Показ коллекции New Renaissance модного дома YANA в Barvikha Concert Hall</a></h3>
     </article>
     <article class="news">
-      <div class="news-media"><img src="https://aldocoppola.ru/upload/iblock/4cd/4cd5cd6fabf253ef3d6ae03285ce603d.jpg" alt="Дни натуральной красоты Infusion, июнь 2025" loading="lazy"></div>
+      <div class="news-media"><img src="/aldo-coppola-home-review/media/news/6175.webp" alt="Дни натуральной красоты Infusion, июнь 2025" loading="lazy"></div>
       <time datetime="2025-06-03">3 июня 2025</time>
       <h3><a href="/aldo-coppola-home-review/news/6175/">Дни натуральной красоты Infusion в Aldo Coppola</a></h3>
     </article>
     <article class="news">
-      <div class="news-media"><img src="https://aldocoppola.ru/upload/iblock/d4f/d4fb1e4ff9516ba168b91b6d91da4908.JPEG" alt="Monoi — линия ухода Aldo Coppola" loading="lazy"></div>
+      <div class="news-media"><img src="/aldo-coppola-home-review/media/news/6173.webp" alt="Monoi — линия ухода Aldo Coppola" loading="lazy"></div>
       <time datetime="2025-05-22">22 мая 2025</time>
       <h3><a href="/aldo-coppola-home-review/news/6173/">Monoi: новая линия ухода от Aldo Coppola</a></h3>
     </article>
     <article class="news">
-      <div class="news-media"><img src="https://aldocoppola.ru/upload/iblock/d17/d1785a5063e737798a7043c11f0631cb.jpg" alt="Aldo Coppola на TSUM Beauty Days" loading="lazy"></div>
+      <div class="news-media"><img src="/aldo-coppola-home-review/media/news/6172.webp" alt="Aldo Coppola на TSUM Beauty Days" loading="lazy"></div>
       <time datetime="2025-04-18">18 апреля 2025</time>
       <h3><a href="/aldo-coppola-home-review/news/6172/">Aldo Coppola принял участие в TSUM Beauty Days</a></h3>
     </article>
     <article class="news">
-      <div class="news-media"><img src="https://aldocoppola.ru/upload/iblock/6b1/6b1f33fc33767bb27af8a0e7386bdc12.png" alt="Aldo Coppola — партнёр бренда FromSaba" loading="lazy"></div>
+      <div class="news-media"><img src="/aldo-coppola-home-review/media/news/6013.webp" alt="Aldo Coppola — партнёр бренда FromSaba" loading="lazy"></div>
       <time datetime="2024-08-08">8 августа 2024</time>
       <h3><a href="/aldo-coppola-home-review/news/6013/">Aldo Coppola выступил партнёром бренда FromSaba</a></h3>
     </article>
@@ -960,8 +947,7 @@ address{font-style:normal}
     <div class="brand-grid">
       <div>
         <p class="eyebrow">О бренде</p>
-        <h2 id="brand-h">Итальянская школа <span class="scribble" data-fx>красоты<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 13 C 40 6, 80 5, 120 8 S 180 14, 197 7"/></svg></span> в&nbsp;Москве</h2>
-        <div class="stamp" data-fx-wrap><i class="ring" data-fx aria-hidden="true"></i><p><b>30</b><span>лет в&nbsp;Москве</span></p></div>
+        <h2 id="brand-h">Итальянская школа красоты в&nbsp;Москве</h2>
       </div>
       <div>
         <p class="lead">Aldo Coppola — сеть итальянских центров красоты класса люкс. Первый салон Альдо Коппола открыл в&nbsp;Милане в&nbsp;1964 году, в&nbsp;Москве бренд работает с&nbsp;1996 года.</p>
@@ -1247,7 +1233,7 @@ address{font-style:normal}
   if(sal&&matchMedia('(min-width:900px)').matches){var f=sal.querySelector('.sal-i');if(f)f.open=true}
   if(sal)sal.addEventListener('toggle',function(e){var d=e.target;if(d.open&&d.querySelector('[data-outline]'))drawLater(d.querySelector('[data-outline]'))},true);
 
-  /* --- Движение: мазок логотипа, подчёркивание, красная линия по абрису --- */
+  /* --- Движение: логотип и контуры изображений --- */
   var FX=window.AC_FX||'full';
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function jitter(n){return (Math.random()-.5)*n}
@@ -1268,8 +1254,8 @@ address{font-style:normal}
   if(FX!=='off'&&!reduce&&'IntersectionObserver' in window){
     document.documentElement.classList.add('fx');
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.35});
-    document.querySelectorAll('[data-fx],[data-outline]').forEach(function(el){io.observe(el)});
-  }else{document.querySelectorAll('[data-fx],[data-outline]').forEach(function(el){el.classList.add('in')})}
+    document.querySelectorAll('[data-outline]').forEach(function(el){io.observe(el)});
+  }else{document.querySelectorAll('[data-outline]').forEach(function(el){el.classList.add('in')})}
 
   /* --- Видео кампании: пауза и звук --- */
   var v=document.getElementById('campaign'),bp=document.getElementById('vPlay'),bs=document.getElementById('vSound');

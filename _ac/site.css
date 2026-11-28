@@ -105,3 +105,27 @@ html.ach-lock{overflow:hidden}
 
 /* Превью на GitHub: плашка «превью» не показывается — сайт выглядит как финальный */
 @media (prefers-reduced-motion:reduce){.ach *,.acf *{transition:none!important}}
+
+@media (max-width:700px){
+  .ach-nav{padding-bottom:18px}
+  .ach-nav a,.ach-nav .ach-sb{min-height:44px;font-size:12px;letter-spacing:.08em}
+  .ach-sub a{font-size:12px;min-height:36px}
+  .acf{padding-block:22px 18px;font-size:13px}
+  .acf-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  .acf-brand{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center}
+  .acf-brand img{width:46px;height:46px;grid-row:span 2}
+  .acf-brand p{font-size:13px;margin:0;white-space:normal;line-height:1.36}
+  .acf-brand .acf-tel{font-size:14px;margin-top:5px}
+  .acf h2{font-size:11px;letter-spacing:.1em;margin-bottom:7px}
+  .acf nav li+li{margin-top:0}
+  .acf nav a,.acf-bottom a{display:inline-flex;align-items:center;min-height:32px;line-height:1.25}
+  .acf-form input{height:44px}
+  .acf-form button{font-size:11px;letter-spacing:.06em;padding-left:8px}
+  .acf-note,.acf-legal{font-size:11px;line-height:1.45}
+  .acf-note{margin-top:7px}
+  .acf-social{margin-top:8px!important;gap:5px}
+  .acf-social a{min-height:37px;padding:0 9px;font-size:10px}
+  .acf-bottom{gap:5px;margin-top:12px;padding-top:10px;font-size:12px}
+  .acf-bottom ul{gap:0 12px}
+  .acf-legal{margin-top:8px}
+}

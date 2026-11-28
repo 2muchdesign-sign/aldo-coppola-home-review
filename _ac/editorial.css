@@ -1,0 +1,35 @@
+.editorial-rail{--rail-gutter:clamp(16px,5vw,76px);--rail-card:clamp(250px,37vw,510px);min-width:0}
+.editorial-controls{display:none}
+.editorial-rail[data-ready] .editorial-controls{
+  display:flex;justify-content:flex-end;align-items:center;gap:5px 8px;
+  padding:0 var(--rail-gutter) 10px;color:inherit
+}
+.editorial-controls output{font-size:12px;letter-spacing:.08em;font-variant-numeric:tabular-nums;margin-right:8px}
+.editorial-controls button{
+  display:grid;place-items:center;width:44px;height:44px;padding:0;
+  border:1px solid currentColor;border-radius:50%;background:transparent;
+  color:inherit;font:inherit;font-size:18px;cursor:pointer;transition:background .2s,color .2s
+}
+.editorial-controls button:hover:not([aria-disabled="true"]){background:#c8102e;color:#fff;border-color:#c8102e}
+.editorial-controls button[aria-disabled="true"]{opacity:.35;cursor:default}
+.editorial-track{
+  display:grid;grid-auto-flow:column;grid-auto-columns:var(--rail-card);
+  gap:clamp(10px,2vw,26px);overflow-x:auto;overscroll-behavior-inline:contain;
+  padding:5px var(--rail-gutter) 12px;scroll-padding-inline:var(--rail-gutter);
+  scrollbar-width:thin;scrollbar-color:#a6a6a6 transparent;scroll-snap-type:x mandatory
+}
+.editorial-track>*{margin:0;min-width:0;scroll-snap-align:start}
+.editorial-track>*:last-child{scroll-snap-align:end}
+.editorial-track img{display:block;width:100%}
+.editorial-track:focus-visible,.editorial-controls button:focus-visible{outline:2px solid #c8102e;outline-offset:-2px}
+.editorial-scan{height:2px;margin:4px var(--rail-gutter) 0;background:#9994;overflow:hidden}
+.editorial-scan::after{
+  content:"";display:block;width:100%;height:100%;background:#c8102e;
+  transform-origin:left center;transform:scaleX(var(--rail-progress,0));transition:transform .16s ease-out
+}
+@media(prefers-reduced-motion:no-preference){
+  .editorial-track img{transition:scale .55s cubic-bezier(.2,.7,.25,1),opacity .45s ease}
+  .editorial-track [data-current] img{scale:1.015}
+}
+@media(max-width:700px){.editorial-rail{--rail-gutter:16px;--rail-card:min(82vw,380px)}}
+@media(prefers-reduced-motion:reduce){.editorial-controls button,.editorial-scan::after{transition:none}}

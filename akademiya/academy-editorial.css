@@ -1,0 +1,53 @@
+@media(min-width:861px){
+  .hero-g{margin-top:clamp(16px,2.5vw,32px);align-items:center}
+  .mast{font-size:clamp(44px,5.1vw,74px);margin:0 0 14px}
+}
+@media(max-width:860px){.mast{margin:0 0 10px}}
+.academy-archive{background:#141414;color:#fff;padding-block:clamp(23px,4.5vw,62px)}
+.academy-archive-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:end}
+.academy-archive h2{font-size:clamp(24px,3.2vw,43px);max-width:23ch;margin-top:4px}
+.academy-archive .k{color:#f1f1f1}
+.academy-archive .link{font-size:11px;letter-spacing:.08em}
+.academy-archive .link:hover{color:#fff;border-color:#c8102e}
+.academy-calendar-rail{--rail-card:clamp(235px,29vw,430px);--rail-gutter:max(var(--pad),calc((100vw - var(--wrap))/2 + var(--pad)));padding-top:12px}
+.academy-photo{background:#272727;overflow:hidden}
+.academy-photo img{height:clamp(278px,42vw,555px);object-fit:cover;object-position:center 35%}
+.academy-calendar-rail figure:nth-child(3n+2){margin-top:clamp(12px,4vw,54px)}
+.academy-calendar-rail figcaption,.academy-works figcaption{padding:7px 0 2px;font-size:12px;line-height:1.4}
+.academy-calendar-rail figcaption{color:#ededed}
+.academy-works{--rail-gutter:1px;--rail-card:clamp(232px,34vw,440px)}
+.academy-works img{height:clamp(210px,28vw,390px);object-fit:cover}
+@media(prefers-reduced-motion:no-preference){
+  .hero.editorial-entered .academy-film{animation:academy-film-in .85s cubic-bezier(.2,.7,.25,1) both}
+  @keyframes academy-film-in{from{clip-path:inset(0 0 22% 0);transform:translateY(11px);opacity:.7}to{clip-path:inset(0);transform:none;opacity:1}}
+}
+@media(max-width:700px){
+  body{font-size:15px;line-height:1.52}
+  .head .wrap{height:49px;gap:10px}
+  .head .nm{font-size:16px}
+  .head .nm small{font-size:9px;letter-spacing:.1em}
+  .head .btn{min-height:40px;padding:0 12px;font-size:10px}
+  .hero{padding-block:14px 19px}
+  .mast{font-size:clamp(28px,8vw,40px)}
+  .hero-g{margin-top:12px;gap:14px}
+  .hero-g .lead{font-size:15px;line-height:1.48}
+  .hero-cta{margin-top:12px;gap:5px}
+  .btn{min-height:42px;font-size:11px;letter-spacing:.08em}
+  .academy-film figcaption{font-size:11px;padding:5px 10px}
+  .academy-calendar-rail{--rail-card:min(68vw,320px)}
+  .academy-photo img{height:min(76vw,370px)}
+  .academy-calendar-rail figure:nth-child(3n+2){margin-top:16px}
+  .sec{padding-block:27px}
+  .sec-h{gap:7px;margin-bottom:14px}
+  .sec-h h2,.contact h2{font-size:clamp(22px,6.9vw,30px)}
+  .sec-h p{font-size:14px;line-height:1.46}
+  .sec-h .k{font-size:10px}
+  .prin li{padding:12px}
+  .prin b,.tpanel h3{font-size:24px}
+  .prin p{font-size:14px}
+  .tpanel>img{aspect-ratio:16/10}
+  .steps{gap:17px}
+  .tpanel{gap:8px}
+  .course .cn b{font-size:17px}
+  .contact{padding-block:25px}
+}

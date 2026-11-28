@@ -30,8 +30,7 @@
 </script>
 
 <style>
-/* Страница-путешествие: светлый «живой» фон (WebGL) под всей страницей, контент поверх.
-   Две главы: Россия (первой — для продаж) и Маэстро (Италия, арт-архив). Чёрных фонов нет. */
+/* История бренда и архивные фотографии */
 :root{
   --paper:#FFFFFF; --ivory:#F6F4F1; --mist:#F4F4F5;
   --ink:#141414; --muted:#5E5C5A; --line:rgba(20,20,20,.14);
@@ -44,8 +43,8 @@
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{background:var(--ivory);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.62;overflow-x:hidden;background:transparent}
+html{background:var(--paper);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.62;overflow-x:clip;background:var(--paper)}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 /* Заголовки — структурная система (по мотивам Camper & Nicholsons): H1/H2 заглавными в Manrope 500, ровные строки, без курсива и цветных вставок */
@@ -67,48 +66,6 @@ h1 em,h2 em,h1 .it,h2 .it{font-family:inherit;font-style:normal;font-weight:inhe
 .link{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding-bottom:5px;border-bottom:1px solid currentColor}
 .link:hover{color:var(--red)}
 .link::after{content:"→";letter-spacing:0;font-size:16px}
-
-/* живой фон */
-#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity .8s;}
-#bg.on{opacity:1}
-html{background:radial-gradient(60% 50% at 20% 20%,#F8E7EA 0,transparent 70%) fixed,radial-gradient(50% 60% at 85% 70%,#EFE9DC 0,transparent 70%) fixed,var(--ivory)}
-#bg{
-  background:radial-gradient(60% 50% at 20% 20%,#F8E7EA 0,transparent 70%),radial-gradient(50% 60% at 85% 70%,#EFE9DC 0,transparent 70%),var(--ivory)}
-.page{position:relative;z-index:1}
-
-/* шапка */
-.head{position:relative;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#fff}
-.head .wrap{display:flex;align-items:center;gap:20px;height:var(--head-h)}
-.head .logo img{width:46px;height:46px}
-.head nav{margin-left:auto;display:flex;gap:clamp(14px,2vw,28px);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.head nav a:hover,.head nav a[aria-current]{color:var(--red)}
-.head .btn{min-height:40px;padding:0 18px;font-size:11.5px}
-@media (max-width:760px){.head nav a:not(.keep){display:none}.head .btn{display:none}}
-
-/* обложка */
-.cover{padding-block:clamp(28px,5vw,64px) clamp(40px,6vw,88px)}
-.crumbs{font-size:13px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
-.crumbs a{border-bottom:1px solid var(--line)}
-.issue{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding-bottom:12px;border-bottom:1px solid var(--ink);font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
-.mast{display:block;margin-top:clamp(18px,2.4vw,30px);font-size:clamp(32px,6.4vw,88px);line-height:1.08}
-.mast span{display:block}
-.cover-lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);margin-top:clamp(26px,4vw,52px);align-items:start}
-.cover-lead p{font-size:clamp(19px,1.7vw,23px);line-height:1.5}
-.cover-lead .note{font-size:15px;color:var(--muted);margin-top:14px}
-.doors{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,24px)}
-.door{position:relative;display:flex;flex-direction:column;background:#fff;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.door figure{margin:0;aspect-ratio:4/5;overflow:hidden;background:var(--mist)}
-.door img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.door:hover img{transform:scale(1.035)}
-.door-b{padding:16px 16px 20px;display:grid;gap:6px}
-.door-b .kicker{font-size:11px}
-.door-b h2{font-size:clamp(16px,1.5vw,21px)}
-.door-b p{font-size:14.5px;color:var(--muted);line-height:1.45}
-.door-b .go{margin-top:6px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
-.door::after{content:"";position:absolute;inset:0;border:1px solid var(--line);pointer-events:none}
-@media (max-width:860px){.cover-lead{grid-template-columns:1fr}}
-@media (max-width:420px){.door-b{padding:12px 12px 16px}.door-b p{display:none}.door-b h2{font-size:15px}}
 
 /* цитата */
 .quote{padding-block:clamp(56px,8vw,120px)}
@@ -203,16 +160,6 @@ details.more .more-b{padding-bottom:16px;display:grid;gap:12px;color:var(--muted
   .beat .mob figcaption{padding-top:6px;font-size:12px;color:var(--muted)}
 }
 
-/* календари: лента */
-.cal{padding-block:clamp(40px,5vw,72px)}
-.cal-h{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
-.cal-h h3{font-size:clamp(30px,3.4vw,50px)}
-.cal-h p{max-width:30em;color:var(--muted);font-size:15.5px}
-.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad)}
-.strip figure{margin:0;flex:0 0 auto;scroll-snap-align:start;background:#fff}
-.strip img{height:clamp(260px,46vh,460px);width:auto;max-width:none}
-.strip figcaption{padding:8px 2px 0;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-
 /* мир */
 .world{padding-block:clamp(48px,6vw,96px)}
 .world-grid{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--ink)}
@@ -233,16 +180,15 @@ details.more .more-b{padding-bottom:16px;display:grid;gap:12px;color:var(--muted
 .foot a:hover{color:var(--red)}
 .src{font-size:12.5px;color:var(--muted);margin-top:28px;max-width:60em}
 
-/* появление: без JS всё видно */
-.fx .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
-.fx .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fx .rv{opacity:1;transform:none}.art-frame img{transition:none}}
 </style>
 <link rel="icon" type="image/png" href="/aldo-coppola-home-review/_ac/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/aldo-coppola-home-review/_ac/tokens.css">
 <link rel="stylesheet" href="/aldo-coppola-home-review/_ac/site.css">
+<link rel="stylesheet" href="/aldo-coppola-home-review/_ac/editorial.css">
+<script src="/aldo-coppola-home-review/_ac/editorial.js" defer></script>
+<link rel="stylesheet" href="brand-editorial.css">
 <link rel="stylesheet" href="/aldo-coppola-home-review/_ac/align.css">
 </head>
 <body>
@@ -258,45 +204,22 @@ details.more .more-b{padding-bottom:16px;display:grid;gap:12px;color:var(--muted
     <button class="ach-burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="ach-nav"><span></span></button>
   </div>
 </header>
-<canvas id="bg" aria-hidden="true"></canvas>
-<div class="page">
-
-<header class="head">
-  <div class="wrap">
-    <a class="logo" href="../" aria-label="Aldo Coppola — на главную"><img src="../media/logo.png" width="46" height="46" alt="Aldo Coppola"></a>
-    <nav aria-label="Разделы">
-      <a href="#rossiya" class="keep">Россия</a>
-      <a href="#maestro" class="keep">Маэстро</a>
-      <a href="../stati/">Статьи</a>
-      <a href="../akademiya/">Академия</a>
+<main id="main" class="brand-editorial">
+<section class="brand-cover" aria-labelledby="brand-title">
+  <div class="brand-cover-copy">
+    <p class="kicker">Милан 1964 · Москва 1996</p>
+    <h1 id="brand-title">История<br>Aldo Coppola</h1>
+    <p>В Милане Альдо Коппола сделал парикмахера соавтором моды. В Москве его школа стала основой сети центров красоты.</p>
+    <nav aria-label="Главы истории">
+      <a href="#rossiya">Россия<span aria-hidden="true">↘</span></a>
+      <a href="#maestro">Маэстро<span aria-hidden="true">↘</span></a>
+      <a href="#archive">Календари<span aria-hidden="true">↘</span></a>
     </nav>
-    <a class="btn" href="https://w2217426.yclients.com/" target="_blank" rel="noopener">Записаться</a>
   </div>
-</header>
-
-<main>
-<section class="cover">
-  <div class="wrap">
-    <nav class="crumbs" aria-label="Хлебные крошки"><a href="../">Главная</a><span>/</span><span>История бренда</span></nav>
-    <div class="issue"><span>Aldo Coppola · история</span><span>Милан 1964 — Москва 1996</span></div>
-    <h1 class="mast"><span>История</span> <span class="it">Aldo&nbsp;Coppola</span></h1>
-    <div class="cover-lead">
-      <div>
-        <p>У этого имени две истории. Одна началась в Милане, где маэстро Альдо Коппола сделал парикмахера соавтором моды. Вторая идёт уже тридцать лет в Москве: итальянская школа, которая стала московской.</p>
-        <p class="note">Выберите, с какой начать. Обе — на этой странице.</p>
-      </div>
-      <div class="doors">
-        <a class="door rv" href="#rossiya">
-          <figure><img src="media/tribute-1.webp" width="1600" height="1037" alt="Команда Aldo Coppola в Москве воссоздаёт архивный образ маэстро для проекта Tribute to Aldo Coppola" style="object-position:30% 50%"></figure>
-          <div class="door-b"><span class="kicker">Россия · с 1996</span><h2>Тридцать лет в&nbsp;Москве</h2><p>Параллельный сервис, арт-директора из Италии, семь центров красоты.</p><span class="go">Читать →</span></div>
-        </a>
-        <a class="door rv" href="#maestro">
-          <figure><img src="media/maestro-1.webp" width="1122" height="1400" alt="Молодой Альдо Коппола за работой, архивное фото"></figure>
-          <div class="door-b"><span class="kicker">Маэстро · Милан</span><h2>Человек, который причёсывал моду</h2><p>Показы Armani и Versace, Vogue Italia, Shatush, арт-календари.</p><span class="go">Читать →</span></div>
-        </a>
-      </div>
-    </div>
-  </div>
+  <figure class="brand-cover-image" data-editorial-reveal>
+    <img src="media/maestro-1.webp" alt="Альдо Коппола за работой, Милан" width="1122" height="1400" fetchpriority="high">
+    <figcaption>Маэстро Альдо Коппола · архив</figcaption>
+  </figure>
 </section>
 
 <figure class="quote wrap">
@@ -305,13 +228,12 @@ details.more .more-b{padding-bottom:16px;display:grid;gap:12px;color:var(--muted
 </figure>
 
 <!-- ============ ГЛАВА I. РОССИЯ ============ -->
-<section id="rossiya" data-tone="0" aria-labelledby="ru-h">
+<section id="rossiya" aria-labelledby="ru-h">
   <div class="wrap">
     <div class="part">
       <div class="part-h">
-        <span class="part-n" aria-hidden="true">I</span>
         <div>
-          <span class="kicker">Глава первая · Россия</span>
+          <span class="kicker">Россия</span>
           <h2 id="ru-h">Тридцать лет <span class="it">в&nbsp;Москве</span></h2>
           <p>В 1996 году в Москве открылся первый центр красоты Aldo Coppola. Сегодня это сеть из семи центров в Москве и на Рублёвке, а эксклюзивный держатель франшизы в России — компания «Оптима Бьюти Мед».</p>
         </div>
@@ -328,11 +250,11 @@ details.more .more-b{padding-bottom:16px;display:grid;gap:12px;color:var(--muted
 
     <div class="chs">
       <article class="ch">
-        <div class="ch-media rv">
+        <div class="ch-media" data-editorial-reveal>
           <figure class="wide"><img src="media/ru-parallel.webp" width="922" height="625" alt="Параллельное обслуживание: стилист и мастер педикюра работают с клиенткой одновременно" loading="lazy"></figure>
         </div>
         <div class="ch-text rv">
-          <span class="kicker"><i>01</i>Первые в России</span>
+          <span class="kicker"><i aria-hidden="true">01</i>Первые в России</span>
           <h3>Шесть мастеров — <span class="it">один визит</span></h3>
           <p class="lead">Центры Aldo Coppola первыми в России предложили параллельное обслуживание: пока колорист работает с цветом, мастер делает маникюр и педикюр, а косметолог — уход.</p>
           <details class="more"><summary>Как это устроено</summary><div class="more-b">
@@ -343,12 +265,12 @@ details.more .more-b{padding-bottom:16px;display:grid;gap:12px;color:var(--muted
       </article>
 
       <article class="ch">
-        <div class="ch-media rv">
+        <div class="ch-media" data-editorial-reveal>
           <figure class="tall"><img src="media/ru-accessories.webp" width="801" height="1200" alt="Стрижка с фирменными аксессуарами Aldo Coppola" loading="lazy"></figure>
           <figure class="tall"><img src="media/infusion-powder.webp" width="940" height="1200" alt="Пудры итальянских трав для окрашивания Infusion" loading="lazy"></figure>
         </div>
         <div class="ch-text rv">
-          <span class="kicker"><i>02</i>Ноу-хау бренда</span>
+          <span class="kicker"><i aria-hidden="true">02</i>Ноу-хау бренда</span>
           <h3>Свои инструменты <span class="it">и&nbsp;свои техники</span></h3>
           <p class="lead">Стрижки и окрашивания здесь делают с фирменными аксессуарами Aldo Coppola. Они помогают построить форму, которая подчёркивает текстуру волос, и цвет, который выглядит природным.</p>
           <details class="more"><summary>Infusion и Shatush</summary><div class="more-b">
@@ -360,13 +282,13 @@ details.more .more-b{padding-bottom:16px;display:grid;gap:12px;color:var(--muted
       </article>
 
       <article class="ch">
-        <div class="ch-media rv">
+        <div class="ch-media" data-editorial-reveal>
           <figure class="wide"><img src="media/ru-liveshow.webp" width="922" height="627" alt="Арт-директор Aldo Coppola на сцене Live Show в Милане" loading="lazy"></figure>
           <figure><img src="media/ru-backstage.webp" width="955" height="792" alt="Бэкстейдж показа: стилисты работают с моделью" loading="lazy"></figure>
           <figure><img src="media/ru-liveshow-back.webp" width="955" height="792" alt="Укладка на фирменные аксессуары перед показом" loading="lazy"></figure>
         </div>
         <div class="ch-text rv">
-          <span class="kicker"><i>03</i>Милан дважды в год</span>
+          <span class="kicker"><i aria-hidden="true">03</i>Милан дважды в год</span>
           <h3>Тренды привозим <span class="it">со сцены</span></h3>
           <p class="lead">Дважды в год творческая команда Aldo Coppola показывает в Милане новые коллекции стрижек, укладок и окрашиваний. Наши арт-стилисты учатся в Италии и выходят на сцену вместе с итальянскими коллегами.</p>
           <details class="more"><summary>Что такое Live Show</summary><div class="more-b">
@@ -378,7 +300,7 @@ details.more .more-b{padding-bottom:16px;display:grid;gap:12px;color:var(--muted
 
       <article class="ch">
         <div class="ch-text rv" style="grid-column:1/-1">
-          <span class="kicker"><i>04</i>Арт-директора</span>
+          <span class="kicker"><i aria-hidden="true">04</i>Арт-директора</span>
           <h3>Итальянцы, <span class="it">которые живут в&nbsp;Москве</span></h3>
           <p class="lead">В четырёх центрах творческую работу ведут арт-директора из Италии. Они ведут творческую работу центров, ставят техники и обучают команду.</p>
         </div>
@@ -391,12 +313,12 @@ details.more .more-b{padding-bottom:16px;display:grid;gap:12px;color:var(--muted
       </article>
 
       <article class="ch">
-        <div class="ch-media rv">
+        <div class="ch-media" data-editorial-reveal>
           <figure class="wide"><img src="media/ru-interior.webp" width="1450" height="968" alt="Интерьер центра красоты Aldo Coppola: красная стойка и фирменная продукция" loading="lazy"></figure>
           <figure class="wide"><img src="media/ru-salon.webp" width="923" height="627" alt="Парикмахерский зал Aldo Coppola с красным столом в центре" loading="lazy"></figure>
         </div>
         <div class="ch-text rv">
-          <span class="kicker"><i>05</i>Интерьеры</span>
+          <span class="kicker"><i aria-hidden="true">05</i>Интерьеры</span>
           <h3>Красный, белый <span class="it">и&nbsp;свет</span></h3>
           <p class="lead">Интерьеры салонов бренда создавали вместе с известными дизайнерами, среди них Филипп Старк и Карим Рашид. Каждая деталь продумана для того, чтобы клиенту было удобно провести в кресле несколько часов.</p>
           <details class="more"><summary>Уход дома</summary><div class="more-b">
@@ -406,12 +328,12 @@ details.more .more-b{padding-bottom:16px;display:grid;gap:12px;color:var(--muted
       </article>
 
       <article class="ch">
-        <div class="ch-media rv">
+        <div class="ch-media" data-editorial-reveal>
           <figure><img src="media/ru-device.webp" width="976" height="651" alt="Аппарат для косметологии в кабинете Aldo Coppola" loading="lazy"></figure>
           <figure><img src="media/ru-body.webp" width="923" height="628" alt="Аппаратная процедура коррекции силуэта" loading="lazy"></figure>
         </div>
         <div class="ch-text rv">
-          <span class="kicker"><i>06</i>Косметология</span>
+          <span class="kicker"><i aria-hidden="true">06</i>Косметология</span>
           <h3>Врачебная точность <span class="it">рядом с&nbsp;парикмахерским залом</span></h3>
           <p class="lead">В центрах работают кабинеты эстетической, врачебной и аппаратной косметологии. Аппараты — оригинальные, от производителей из США, Израиля, Италии и Кореи, с клинически подтверждённой эффективностью.</p>
           <p class="muted" style="font-size:13.5px;color:var(--muted)">Имеются противопоказания, необходима консультация специалиста.</p>
@@ -420,13 +342,13 @@ details.more .more-b{padding-bottom:16px;display:grid;gap:12px;color:var(--muted
       </article>
 
       <article class="ch">
-        <div class="ch-media rv">
+        <div class="ch-media" data-editorial-reveal>
           <figure class="wide"><img src="media/tribute-2.webp" width="1600" height="1037" alt="Образ по мотивам архивного снимка Vogue Italia 1980 года, проект Tribute to Aldo Coppola" loading="lazy"></figure>
           <figure><img src="media/tribute-3.webp" width="1600" height="1037" alt="Модель с объёмной причёской, проект Tribute to Aldo Coppola" loading="lazy"></figure>
           <figure><img src="media/tribute-4.webp" width="1600" height="1037" alt="Красный образ, проект Tribute to Aldo Coppola" loading="lazy"></figure>
         </div>
         <div class="ch-text rv">
-          <span class="kicker"><i>07</i>Посвящение маэстро</span>
+          <span class="kicker"><i aria-hidden="true">07</i>Посвящение маэстро</span>
           <h3>Архив оживает <span class="it">в&nbsp;Москве</span></h3>
           <p class="lead">Для арт-проекта Tribute to Aldo Coppola московская команда воссоздала знаковые образы маэстро. Первый кадр — по мотивам снимка для Vogue Italia 1980 года, который Альдо Коппола сделал с фотографом Дэвидом Бэйли.</p>
           <details class="more"><summary>Кто работал</summary><div class="more-b">
@@ -462,13 +384,12 @@ details.more .more-b{padding-bottom:16px;display:grid;gap:12px;color:var(--muted
 </section>
 
 <!-- ============ ГЛАВА II. МАЭСТРО ============ -->
-<section id="maestro" data-tone="1" aria-labelledby="it-h">
+<section id="maestro" aria-labelledby="it-h">
   <div class="wrap">
     <div class="part">
       <div class="part-h">
-        <span class="part-n" aria-hidden="true">II</span>
         <div>
-          <span class="kicker">Глава вторая · Италия</span>
+          <span class="kicker">Италия</span>
           <h2 id="it-h">Маэстро <span class="it">из&nbsp;Милана</span></h2>
           <p>Альдо Коппола родился 14 февраля 1940 года — в День всех влюблённых. Команда бренда по всему миру до сих пор отмечает этот день дважды.</p>
         </div>
@@ -476,20 +397,26 @@ details.more .more-b{padding-bottom:16px;display:grid;gap:12px;color:var(--muted
     </div>
 
     <div class="art" id="art">
-      <div class="art-stage" aria-hidden="true">
+      <div class="art-stage" aria-hidden="true" data-brand-stage>
         <div class="art-frame" id="artFrame">
           <img src="media/maestro-1.webp" alt="" class="on" data-cap="Архив · Милан">
-          <img data-src="media/maestro-2.webp" alt="" data-cap="Архив · за работой">
-          <img data-src="media/ganesh-copertina.webp" alt="" data-cap="Календарь Ganesh · 1997">
-          <img data-src="media/maestro-4.webp" alt="" data-cap="Архив · бэкстейдж">
-          <img data-src="media/ninfa-gennaio.webp" alt="" data-cap="Календарь Ninfa · 2003 · январь">
-          <img data-src="media/ganesh-marzo.webp" alt="" data-cap="Календарь Ganesh · 1997 · март">
-          <img data-src="media/maestro-3.webp" alt="" data-cap="Архив · Милан">
+          <img loading="lazy" src="media/maestro-2.webp" alt="" data-cap="Архив · за работой">
+          <img loading="lazy" src="media/ganesh-copertina.webp" alt="" data-cap="Календарь Ganesh · 1997">
+          <img loading="lazy" src="media/maestro-4.webp" alt="" data-cap="Архив · бэкстейдж">
+          <img loading="lazy" src="media/ninfa-gennaio.webp" alt="" data-cap="Календарь Ninfa · 2003 · январь">
+          <img loading="lazy" src="media/ganesh-marzo.webp" alt="" data-cap="Календарь Ganesh · 1997 · март">
+          <img loading="lazy" src="media/maestro-3.webp" alt="" data-cap="Архив · Милан">
         </div>
         <p class="art-cap"><span id="artCap">Архив · Милан</span><b id="artN">01 / 07</b></p>
       </div>
 
-      <div class="beats">
+      <div class="editorial-rail brand-timeline" data-editorial-rail>
+        <div class="editorial-controls">
+          <output aria-label="Положение в хронологии"></output>
+          <button type="button" data-rail-prev aria-controls="brand-timeline" aria-label="Предыдущее событие">←</button>
+          <button type="button" data-rail-next aria-controls="brand-timeline" aria-label="Следующее событие">→</button>
+        </div>
+        <div class="editorial-track beats" id="brand-timeline" role="region" aria-label="Хронология Маэстро" tabindex="0">
         <article class="beat" data-art="0">
           <figure class="mob"><img src="media/maestro-1.webp" width="1122" height="1400" alt="Молодой Альдо Коппола причёсывает модель, архивное фото" loading="lazy"><figcaption>Архив · Милан</figcaption></figure>
           <span class="yr">1964</span>
@@ -534,16 +461,24 @@ details.more .more-b{padding-bottom:16px;display:grid;gap:12px;color:var(--muted
           <p>Маэстро ушёл в 2013 году. Компанией руководит его сын, а салоны Aldo Coppola работают в Милане, Монте-Карло, Дубае, Дохе, Москве и других городах. Философия осталась прежней: естественная красота, здоровые волосы и мастер, который знает моду изнутри.</p>
           <a class="link" href="../akademiya/">Академия Aldo Coppola</a>
         </article>
+        </div>
+        <div class="editorial-scan" aria-hidden="true"></div>
       </div>
     </div>
 
-    <div class="cal">
+    <div class="cal" id="archive">
       <div class="cal-h">
         <h3>Ninfa · 2003 <span class="it">и&nbsp;Ganesh · 1997</span></h3>
-        <p>Два календаря из арт-архива бренда. Листайте вправо.</p>
+        <a class="link" href="/aldo-coppola-home-review/o-brende/art/">Все календари и артбуки</a>
       </div>
-      <div class="strip" tabindex="0" role="region" aria-label="Страницы арт-календарей, листается вправо">
-        <figure><img src="media/ninfa-marzo.webp" width="998" height="1500" alt="Календарь Ninfa 2003, март" loading="lazy"><figcaption>Ninfa · март</figcaption></figure>
+      <div class="editorial-rail brand-archive-rail" data-editorial-rail>
+      <div class="editorial-controls">
+        <output aria-label="Положение в галерее"></output>
+        <button type="button" data-rail-prev aria-controls="brand-calendars" aria-label="Предыдущий кадр">←</button>
+        <button type="button" data-rail-next aria-controls="brand-calendars" aria-label="Следующий кадр">→</button>
+      </div>
+      <div class="editorial-track" id="brand-calendars" tabindex="0" role="region" aria-label="Страницы арт-календарей Aldo Coppola">
+<figure><img src="media/ninfa-marzo.webp" width="998" height="1500" alt="Календарь Ninfa 2003, март" loading="lazy"><figcaption>Ninfa · март</figcaption></figure>
         <figure><img src="media/ganesh-gennaio.webp" width="1600" height="1053" alt="Календарь Ganesh 1997, январь" loading="lazy"><figcaption>Ganesh · январь</figcaption></figure>
         <figure><img src="media/ninfa-ottobre.webp" width="998" height="1500" alt="Календарь Ninfa 2003, октябрь" loading="lazy"><figcaption>Ninfa · октябрь</figcaption></figure>
         <figure><img src="media/ganesh-settembre.webp" width="1600" height="1053" alt="Календарь Ganesh 1997, сентябрь" loading="lazy"><figcaption>Ganesh · сентябрь</figcaption></figure>
@@ -556,6 +491,8 @@ details.more .more-b{padding-bottom:16px;display:grid;gap:12px;color:var(--muted
         <figure><img src="media/ninfa-aprile.webp" width="998" height="1500" alt="Календарь Ninfa 2003, апрель" loading="lazy"><figcaption>Ninfa · апрель</figcaption></figure>
         <figure><img src="media/ganesh-ottobre.webp" width="1600" height="1053" alt="Календарь Ganesh 1997, октябрь" loading="lazy"><figcaption>Ganesh · октябрь</figcaption></figure>
       </div>
+      <div class="editorial-scan" aria-hidden="true"></div>
+    </div>
     </div>
 
     <div class="world">
@@ -572,7 +509,7 @@ details.more .more-b{padding-bottom:16px;display:grid;gap:12px;color:var(--muted
   </div>
 </section>
 
-<section class="end" aria-labelledby="end-h" data-tone="0">
+<section class="end" aria-labelledby="end-h">
   <div class="wrap">
     <h2 id="end-h">Итальянская школа — в&nbsp;семи центрах Москвы</h2>
     <div style="display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center">
@@ -617,86 +554,8 @@ details.more .more-b{padding-bottom:16px;display:grid;gap:12px;color:var(--muted
     <p class="acf-legal">Имеются противопоказания, необходима консультация специалиста. Сведения о юридических лицах и медицинских лицензиях — на странице <a href="/aldo-coppola-home-review/salony/">«Центры красоты»</a>.</p>
   </div>
 </footer>
-</div>
 
-<script>
-(function(){
-  /* Прототип: абсолютные ссылки ведут на боевой сайт, превью закрыто от индексации */
-  if(!/(^|\.)aldocoppola\.ru$/.test(location.hostname)){
-    document.querySelectorAll('a[href^="/"]').forEach(function(a){a.href='https://aldocoppola.ru'+a.getAttribute('href')});
-    document.querySelector('meta[name="robots"]').setAttribute('content','noindex, nofollow');
-  }
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var FX=window.AC_FX||'full';
-
-  /* --- появление блоков --- */
-  if(FX!=='off'&&!reduce&&'IntersectionObserver' in window){
-    document.documentElement.classList.add('fx');
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
-    document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
-  }
-
-  /* --- арт-галерея на скролле (десктоп) --- */
-  var frame=document.getElementById('artFrame'),cap=document.getElementById('artCap'),num=document.getElementById('artN');
-  var imgs=frame?[].slice.call(frame.querySelectorAll('img')):[];
-  function load(i){var im=imgs[i];if(im&&!im.src&&im.dataset.src)im.src=im.dataset.src}
-  function show(i){imgs.forEach(function(im,k){im.classList.toggle('on',k===i)});load(i);load(i+1);cap.textContent=imgs[i].dataset.cap;num.textContent=('0'+(i+1)).slice(-2)+' / '+('0'+imgs.length).slice(-2)}
-  if(frame&&'IntersectionObserver' in window){
-    var bo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)show(+e.target.dataset.art)})},{rootMargin:'-45% 0px -45% 0px'});
-    document.querySelectorAll('.beat').forEach(function(b){bo.observe(b)});
-  }
-
-  /* --- живой фон: шелковые цветовые поля, двигаются со временем и скроллом.
-         Тон меняется по главам: Россия — белый с розовым, Италия — тёплая слоновая кость и шалфей. --- */
-  var cv=document.getElementById('bg');
-  if(FX==='off')return;
-  var gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'});
-  if(!gl)return;
-  var vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-  var fs='precision mediump float;uniform vec2 r;uniform float t,s,tone;'+
-    'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}'+
-    'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}'+
-    'float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}'+
-    'void main(){vec2 uv=gl_FragCoord.xy/r.y;vec2 q=uv*1.15+vec2(0.,s*.55);'+
-    'float w1=fbm(q+vec2(t*.025,-t*.018));'+
-    'float w2=fbm(q*1.6+vec2(w1*2.4+t*.015,w1*1.7-s*.25));'+
-    'float f=fbm(q+vec2(w2*2.2,w2*1.5));'+
-    'vec3 base=mix(vec3(.995,.99,.988),vec3(.978,.965,.94),tone);'+
-    'vec3 c1=mix(vec3(.985,.83,.855),vec3(.93,.87,.74),tone);'+
-    'vec3 c2=mix(vec3(.955,.935,.94),vec3(.85,.895,.81),tone);'+
-    'vec3 col=mix(base,c1,smoothstep(.5,.88,f)*.7);'+
-    'col=mix(col,c2,smoothstep(.52,.92,w2)*.55);'+
-    'float l=abs(sin((f*7.+s*.9)*3.14159));col+=(1.-smoothstep(0.,.06,l))*.018;'+
-    'gl_FragColor=vec4(col,1.);}';
-  function sh(type,src){var o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);return o}
-  var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
-  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;
-  gl.useProgram(pr);
-  var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-  var lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
-  var uR=gl.getUniformLocation(pr,'r'),uT=gl.getUniformLocation(pr,'t'),uS=gl.getUniformLocation(pr,'s'),uTone=gl.getUniformLocation(pr,'tone');
-  var SCALE=.45; /* фон мягкий — считаем в пониженном разрешении */
-  function size(){var w=Math.ceil(innerWidth*SCALE),h=Math.ceil(innerHeight*SCALE);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}}
-  size();addEventListener('resize',size);
-  var zones=[].slice.call(document.querySelectorAll('[data-tone]'));
-  function targetTone(){var mid=innerHeight/2,v=0;zones.forEach(function(z){var r=z.getBoundingClientRect();if(r.top<mid&&r.bottom>mid)v=+z.dataset.tone});return v}
-  var tone=0,tt=0,sy=scrollY,sv=0,time=0,last=performance.now(),running=true;
-  function tick(now){
-    var dt=Math.min(.05,(now-last)/1000);last=now;
-    var ny=scrollY;sv+=((ny-sy)/innerHeight-sv)*.12;sy=ny;
-    time+=dt*(1+Math.min(6,Math.abs(sv)*90)); /* скролл ускоряет течение */
-    tt=targetTone();tone+=(tt-tone)*Math.min(1,dt*1.6);
-    gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,time);gl.uniform1f(uS,ny/innerHeight);gl.uniform1f(uTone,tone);
-    gl.drawArrays(gl.TRIANGLES,0,3);
-    if(!shown){shown=true;cv.classList.add("on")}
-    if(running&&!reduce)requestAnimationFrame(tick);
-  }
-  var shown=false;requestAnimationFrame(tick);
-  if(reduce)addEventListener('scroll',function(){requestAnimationFrame(tick)},{passive:true});
-  document.addEventListener('visibilitychange',function(){running=!document.hidden;if(running&&!reduce){last=performance.now();requestAnimationFrame(tick)}});
-  cv.addEventListener('webglcontextlost',function(e){e.preventDefault();running=false;cv.classList.remove('on')});
-})();
-</script>
+<script src="brand-editorial.js" defer></script>
 <script src="/aldo-coppola-home-review/_ac/site.js" defer></script>
 </body>
 </html>
