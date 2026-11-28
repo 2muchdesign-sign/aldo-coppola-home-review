@@ -35,7 +35,7 @@ p{margin:0}
 .link:hover{color:var(--red)}
 
 /* шапка */
-.jh{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.jh{position:relative;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fff;z-index:60}
 .jh .wrap{display:flex;align-items:center;gap:14px;height:62px}
 .jh-logo img{width:40px;height:40px}
@@ -115,7 +115,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 .art-grid{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,var(--col)) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding-block:clamp(26px,4vw,56px) clamp(40px,5vw,80px)}
 .toc-a{position:relative}
-.toc{position:sticky;top:90px;font-size:14px}
+.toc{position:sticky;top:140px;font-size:14px}
 .toc summary{list-style:none;cursor:pointer;font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red);padding-bottom:10px;border-bottom:1px solid var(--line)}
 .toc summary::-webkit-details-marker{display:none}
 .toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
