@@ -74,3 +74,4 @@ main .link::after{font-size:14px}
   .faq summary::after{font-size:23px}
   .faq details>p,.faq-body{padding-bottom:12px}
 }
+.news-media .news-missing{display:grid;place-items:center;height:100%;padding:10px;font-size:12px;color:var(--ac-muted)}
