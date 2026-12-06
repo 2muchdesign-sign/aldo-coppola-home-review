@@ -33,3 +33,18 @@ header.top .brand i{font-style:normal}
 .acc-it{font-style:normal!important}
 /* Акцентные слова в заголовках (<em>) — цветом, без наклона */
 h1 em,h2 em,h3 em,.masthead em,.big em{font-style:normal}
+
+/* Section labels and navigation links use a shared text size. */
+:root{--ac-section-label-size:13px}
+@media(max-width:860px){:root{--ac-section-label-size:10px}}
+main :is(.eyebrow,.kicker,.k,.trend-label),
+main a:is(.link,.sl-link,.trend-action),
+main .brand-cover nav a{
+  font-size:var(--ac-section-label-size)!important;
+}
+main a:is(.link,.sl-link)::after,
+main a.trend-action span,
+main .brand-cover nav a span{
+  font-size:1.2em;
+  flex-shrink:0;
+}

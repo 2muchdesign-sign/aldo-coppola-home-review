@@ -5,12 +5,12 @@ main :is(h1,h2,h3,.sal-n){
 }
 .hero-note{padding-right:0}
 .hero-ctl{right:var(--pad)}
-main .link{gap:6px;font-size:12px;line-height:1.4;letter-spacing:.08em;padding-block:6px}
+main .link{gap:6px;line-height:1.4;letter-spacing:.08em;padding-block:6px}
 main .link::after{font-size:14px}
 .car-nav button{width:44px;height:44px;font-size:16px}
 #news{padding-block:clamp(34px,5vw,68px)}
 #news .sec-head{margin-bottom:clamp(16px,2.8vw,32px)}
-#news :is(h2,h3){font-family:"Sofia Sans Condensed","Roboto Condensed",sans-serif;font-weight:300}
+#news h3{font-family:"Sofia Sans Condensed","Roboto Condensed",sans-serif;font-weight:300}
 #news .sec-head h2{margin-top:0}
 .news{flex-basis:clamp(240px,24vw,330px)}
 .news-media{aspect-ratio:5/4}
