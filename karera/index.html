@@ -146,7 +146,7 @@ a.pack.feat:hover{background:var(--red-deep)}
 .empty b{color:var(--ink);font-weight:600}
 
 /* ---------- specs (цифры) ---------- */
-.specs{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink)}
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--ink)}
 .spec{padding:28px 24px}
 .spec+.spec{border-left:1px solid var(--ink)}
 .spec b{display:block;font-family:var(--serif);font-size:clamp(38px,4.2vw,58px);line-height:1;font-weight:400;white-space:nowrap}
@@ -238,23 +238,28 @@ a.pack.feat:hover{background:var(--red-deep)}
 
 /* ---------- salons (сетка тёмного разворота) ---------- */
 .spread{background:var(--mist)}
-.salons{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.salon{background:#fff;display:flex;flex-direction:column}
-.salon .pic{aspect-ratio:4/3;overflow:hidden;background:var(--mist)}
-.salon .pic img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.salon:hover .pic img{transform:scale(1.04)}
-.salon .in{padding:22px 24px 28px;display:flex;flex-direction:column;flex:1}
-.salon .idx{font-family:var(--serif);font-style:normal;color:var(--red);font-size:15px}
-.salon h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.3vw,32px);line-height:1.05;margin:8px 0 4px}
-.salon .area{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);font-weight:600}
-.salon p{margin-top:14px;font-size:14px;color:#55555a}
-.salon .addr{margin-top:auto;padding-top:16px;font-size:12.5px;color:var(--grey);border-top:1px solid var(--line);margin-top:auto}
-.salon.cta{background:var(--red);color:#fff;text-decoration:none;justify-content:space-between;gap:24px;padding:30px 26px 34px;transition:background .3s}
-.salon.cta:hover{background:var(--red-deep)}
-.salon.cta h3{font-size:clamp(28px,2.6vw,36px)}
-.salon.cta h3 em{font-style:normal}
-.salon.cta p{color:rgba(255,255,255,.85)}
-.salon.cta .go{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid #fff;padding-bottom:4px;align-self:flex-start}
+.career-centers{color:#fff}
+.career-center-group{padding:0}
+.career-centers h3{margin:24px 0 7px;font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.14em}
+.career-center{border-bottom:1px solid rgba(255,255,255,.25)}
+.career-center:first-of-type{border-top:1px solid rgba(255,255,255,.25)}
+.career-center summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 24px;align-items:center;gap:6px 12px;min-height:48px;padding:8px 0}
+.career-center summary::-webkit-details-marker{display:none}
+.career-center summary:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.career-center summary::after{content:"+";font-size:23px;justify-self:end}
+.career-center[open] summary::after{content:"−"}
+.career-center-name{font-family:var(--serif);font-size:clamp(17px,2.2vw,24px)}
+.career-center-location{justify-self:end;text-align:right;font-size:13px;color:#ddd}
+.career-center-body{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:14px;padding:0 0 16px}
+.career-center-body img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.career-center-body address{font-style:normal}
+.career-center-body p{margin:6px 0 0;color:#ddd}
+@media(max-width:600px){
+  .specs{grid-template-columns:1fr}
+  .spec+.spec{border-left:0;border-top:1px solid var(--ink)}
+  .career-center-body{grid-template-columns:1fr}
+  .career-center-location{font-size:12px}
+}
 
 /* ---------- comfort ---------- */
 .lists{display:grid;grid-template-columns:200px 1fr 1fr;gap:40px}
@@ -366,12 +371,11 @@ body.draft .tbd{outline:2px solid rgba(255,196,0,.7);outline-offset:4px;cursor:h
   .pull{grid-column:1 / -1}
   .sec-head{grid-template-columns:1fr;gap:20px}
   .sec-no{max-width:200px}
-  .salons{grid-template-columns:repeat(2,1fr)}
+
   .apply-grid{grid-template-columns:1fr}
   .packs{grid-template-columns:1fr 1fr}
-  .specs,.ladder ol{grid-template-columns:1fr 1fr}
-  .spec:nth-child(3),.ladder li:nth-child(3){border-left:0}
-  .spec:nth-child(n+3){border-top:1px solid var(--ink)}
+  .ladder ol{grid-template-columns:1fr 1fr}
+  .ladder li:nth-child(3){border-left:0}
   .ladder li:nth-child(n+3){border-top:1px solid var(--ink)}
 }
 @media (max-width:760px){
@@ -389,7 +393,7 @@ body.draft .tbd{outline:2px solid rgba(255,196,0,.7);outline-offset:4px;cursor:h
   .packs{grid-template-columns:1fr}
   .pack.wide{grid-column:auto}
   .pack{min-height:0;padding:30px 22px 26px}
-  .salons{grid-template-columns:1fr}
+
   .deal{grid-template-columns:1fr;gap:16px;padding:26px 22px}
   .carousel.tri{--per:1.3}
   .carousel.story{--per:1.6}
@@ -587,8 +591,7 @@ body.draft .tbd{outline:2px solid rgba(255,196,0,.7);outline-offset:4px;cursor:h
       </div>
     </div>
     <div class="specs rv">
-      <div class="spec"><b class="num">5&nbsp;300+</b><span>клиентов пришли в центры красоты сети в 2026 году</span></div>
-      <div class="spec hl"><b class="num">80<small>%</small></b><span>из них — постоянные</span></div>
+      <div class="spec hl"><b class="num">80<small>%</small></b><span>посетивших центры сети в январе–сентябре 2026 года — постоянные</span></div>
       <div class="spec"><b class="num">~30<small>тыс ₽</small></b><span>средний чек</span></div>
       <div class="spec"><b class="num">12+<small>лет</small></b><span>к нам ходит каждый четвёртый клиент</span></div>
     </div>
@@ -688,7 +691,7 @@ body.draft .tbd{outline:2px solid rgba(255,196,0,.7);outline-offset:4px;cursor:h
         <p class="dek">Рублёвка, Новая Рига и центр Москвы. Обсудим на встрече, где вам удобнее работать, — переход между центрами красоты сети тоже возможен.</p>
       </div>
     </div>
-    <div class="salons rv" id="salonGrid"></div>
+    <div class="career-centers rv" id="salonGrid"></div>
   </div>
 </section>
 
@@ -935,13 +938,13 @@ const VACANCIES = [
    ЦЕНТРЫ КРАСОТЫ (названия — как принято в компании)
    ================================================================ */
 const SALONS = [
-  { area: 'Рублёвка',    name: 'Барвиха Luxury Village', addr: 'Рублёво-Успенское шоссе, 114', img: 'salons/barvikha-photo-1.jpg' },
-  { area: 'Рублёвка',    name: 'Жуковка',          text: 'Арт-директор — Альберто Санвидо. Постоянные клиенты из соседних посёлков.', addr: 'Рублёво-Успенское шоссе, 204', img: 'salons/zhukovka-1.jpg' },
-  { area: 'Новая Рига',  name: 'Юнимолл',          text: 'Арт-директор — Робертино Роди. Коттеджные посёлки Новорижского направления.', addr: 'Новорижское шоссе, 6 км от МКАД', img: 'salons/unimall-1.jpg' },
-  { area: 'Кутузовский', name: 'ТЦ Времена года',  text: 'Арт-директор — Джузеппе Кастальди. Один из самых статусных адресов Москвы.', addr: 'Кутузовский проспект, 48', img: 'salons/vremena-photo-1.jpg' },
-  { area: 'Центр',       name: 'Лотте Отель',      text: 'Постояльцы пятизвёздочного отеля и жители Арбата, Хамовников, Пресни.', addr: 'Новинский бульвар, 8/2', img: 'salons/lotte-1.jpg' },
-  { area: 'Центр',       name: 'БЦ ВЭБ РФ',        text: 'Деловой центр города: клиенты, которые ценят точность и время.', addr: 'Новинский бульвар, 31', img: 'salons/novinsky-photo-1.jpg' },
-  { area: 'Центр',       name: 'ТЦ BoscoVesna',    text: 'Арт-директор — Джампаоло Марини. Новый Арбат и соседние районы.', addr: 'Новый Арбат, 19, стр. 1', img: 'salons/vesna-1.jpg' }
+  { area: 'Рублёвка',    name: 'Барвиха Luxury Village', short: 'Рублёво-Успенское ш., 114', addr: 'Рублёво-Успенское шоссе, 114', img: 'salons/barvikha-photo-1.jpg' },
+  { area: 'Рублёвка',    name: 'Жуковка', short: 'Рублёво-Успенское ш., 204',          text: 'Арт-директор — Альберто Санвидо. Постоянные клиенты из соседних посёлков.', addr: 'Рублёво-Успенское шоссе, 204', img: 'salons/zhukovka-1.jpg' },
+  { area: 'Новая Рига',  name: 'Юнимолл', short: 'Новорижское ш., 6 км',          text: 'Арт-директор — Робертино Роди. Коттеджные посёлки Новорижского направления.', addr: 'Новорижское шоссе, 6 км от МКАД', img: 'salons/unimall-1.jpg' },
+  { area: 'Кутузовский', name: 'ТЦ Времена года', short: 'Кутузовский проспект',  text: 'Арт-директор — Джузеппе Кастальди. Один из самых статусных адресов Москвы.', addr: 'Кутузовский проспект, 48', img: 'salons/vremena-photo-1.jpg' },
+  { area: 'Центр',       name: 'Лотте Отель', short: 'Новинский бульвар, 8/2',      text: 'Постояльцы пятизвёздочного отеля и жители Арбата, Хамовников, Пресни.', addr: 'Новинский бульвар, 8/2', img: 'salons/lotte-1.jpg' },
+  { area: 'Центр',       name: 'БЦ ВЭБ РФ', short: 'Новинский бульвар, 31',        text: 'Деловой центр города: клиенты, которые ценят точность и время.', addr: 'Новинский бульвар, 31', img: 'salons/novinsky-photo-1.jpg' },
+  { area: 'Центр',       name: 'ТЦ BoscoVesna', short: 'Новый Арбат',    text: 'Арт-директор — Джампаоло Марини. Новый Арбат и соседние районы.', addr: 'Новый Арбат, 19, стр. 1', img: 'salons/vesna-1.jpg' }
 ];
 
 /* ================================================================
@@ -952,7 +955,7 @@ const MEDIA = {
   // Пресс-кампания 2026 (блок № 01). Добавить фото: { src: 'media/press/имя.jpg', caption: '…' }
   // видео: { video: 'media/press/имя.mp4', poster: 'media/press/имя.jpg', caption: '…' }
   press: [
-    { src: 'media/press/photo-01.jpg', caption: 'San Valentine · декабрь 2025' },
+    { src: 'media/press/photo-01.jpg', caption: 'Декабрь 2025' },
     { src: 'media/press/photo-02.jpg', caption: 'Февраль · март · апрель' },
     { src: 'media/press/photo-03.jpg', caption: 'Май' },
     { src: 'media/press/photo-04.jpg', caption: 'Июнь' },
@@ -1005,16 +1008,22 @@ const pad = n => String(n).padStart(2, '0');
 $('heroImg').src = m(MEDIA.hero);
 
 /* ---------- центры красоты: карточки ---------- */
-$('salonGrid').innerHTML = SALONS.map((s, i) => `
-  <article class="salon">
-    <div class="pic"><img src="${esc(m(s.img))}" alt="${esc('Центр красоты Aldo Coppola: ' + s.name)}" loading="lazy"></div>
-    <div class="in"><span class="idx">${pad(i + 1)}</span><h3>${esc(s.name)}</h3><span class="area">${esc(s.area)}</span>${s.text ? '<p>' + esc(s.text) + '</p>' : ''}<span class="addr">${esc(s.addr)}</span></div>
-  </article>`).join('') + `
-  <a class="salon cta" href="#vacancies">
-    <span class="idx" style="color:#fff">Вся сеть</span>
-    <div><h3>Центр красоты рядом <em>с&nbsp;домом</em></h3><p>Обсудим на встрече, где вам удобнее работать.</p></div>
-    <span class="go">К вакансиям →</span>
-  </a>`;
+const isMoscow = center => ['Кутузовский', 'Центр'].includes(center.area);
+$('salonGrid').innerHTML = [
+  { title: 'Москва', centers: SALONS.filter(isMoscow).reverse() },
+  { title: 'Московская область', centers: SALONS.filter(center => !isMoscow(center)) }
+].map(group => `
+  <section class="career-center-group" aria-label="${esc(group.title)}">
+    <h3>${esc(group.title)}</h3>
+    ${group.centers.map(center => `
+      <details class="career-center" name="career-center">
+        <summary><span class="career-center-name">${esc(center.name)}</span><span class="career-center-location">${esc(center.short)}</span></summary>
+        <div class="career-center-body">
+          <img src="${esc(m(center.img))}" alt="${esc('Центр красоты Aldo Coppola: ' + center.name)}" loading="lazy">
+          <div><address>${esc(center.addr)}</address>${center.text ? '<p>' + esc(center.text) + '</p>' : ''}</div>
+        </div>
+      </details>`).join('')}
+  </section>`).join('');
 
 /* ---------- vacancies ---------- */
 const countIn = key => VACANCIES.filter(v => key === 'all' || v.cat === key).length;
