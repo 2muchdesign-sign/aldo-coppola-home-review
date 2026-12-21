@@ -2746,3 +2746,32 @@ a {
 .career-panel > summary:focus-visible { outline: 2px solid #cd102d; outline-offset: -2px; }
 .career-panel > .section { padding-block: clamp(20px, 4vw, 56px); }
 .career-panel .reveal-up { opacity: 1; transform: none; }
+
+.career-hero {
+  width: min(94%, 1440px);
+  margin: clamp(24px, 4vw, 56px) auto clamp(28px, 5vw, 64px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+.career-hero .campaign-book {
+  --paper: #f5f5f5;
+  --page-height: clamp(260px, 35vw, 490px);
+  min-width: 0;
+  margin: 0;
+  padding: clamp(12px, 2vw, 24px);
+  background: var(--bg-dark);
+  color: var(--white);
+}
+.career-hero .gallery-title { color: inherit; margin: 0; }
+.career-hero .campaign-book__image { padding: clamp(6px, 1vw, 14px); }
+.career-hero .gallery-counter { color: #ddd; }
+.career-hero .gal-btn { color: #fff; border-color: #fff; }
+.career-hero .gal-btn[data-book-next] { background: var(--red); border-color: var(--red); }
+.career-hero .gal-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (max-width: 759px) {
+  .career-hero { grid-template-columns: minmax(0, 1fr); }
+  .career-hero slot { order: -1; }
+  .career-hero .campaign-book { --page-height: clamp(270px, 93vw, 490px); }
+}

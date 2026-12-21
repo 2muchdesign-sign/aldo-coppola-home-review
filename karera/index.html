@@ -416,7 +416,8 @@ body.draft .tbd{outline:2px solid rgba(255,196,0,.7);outline-offset:4px;cursor:h
 }
 .cover-grid{display:block}
 .career-quote .pull{margin:0;padding:clamp(28px,6vw,80px) 0}
-#careerEditorial{scroll-margin-top:120px}
+#career-sections{scroll-margin-top:120px}
+.hero-card[hidden]{display:none}
 </style>
 <link rel="icon" type="image/png" href="/aldo-coppola-home-review/_ac/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -444,7 +445,7 @@ body.draft .tbd{outline:2px solid rgba(255,196,0,.7);outline-offset:4px;cursor:h
   <div class="wrap">
     <a class="brand" href="#cover"><b>ALDO COPPOLA</b> <i>Карьера</i></a>
     <nav class="nav" aria-label="Разделы">
-      <a href="#careerEditorial">О работе в Aldo Coppola</a>
+      <a href="#career-sections">О работе в Aldo Coppola</a>
       <a href="#vacancies">Вакансии</a>
       <a href="#benefits">Условия</a>
       <a href="#stories">Отзывы</a>
@@ -463,63 +464,12 @@ body.draft .tbd{outline:2px solid rgba(255,196,0,.7);outline-offset:4px;cursor:h
     </div>
     <h1 class="masthead"><span>Ваша карьера </span><span>в Aldo Coppola</span></h1>
 
-    <div class="cover-grid">
-      <div class="cover-lead">
-        <p class="cover-sub">Создавайте красоту по&#8209;итальянски</p>
-        <a class="btn" href="#vacancies">Смотреть вакансии <span class="arr">→</span></a>
-        <span class="kicker grey dirs-l">Направления</span>
-        <p>Выберите направление. Подробности об условиях, доходе и команде — на странице вакансии.</p>
-        <div class="dirs" id="dirs"></div>
-      </div>
-    </div>
   </div>
 
   <div id="careerEditorial">
     <template shadowrootmode="open">
       <link rel="stylesheet" href="career-editorial.css">
-      <div class="career-editorial" role="region" aria-label="О работе в Aldo Coppola">
-<details class="career-panel">
-  <summary>ALDO COPPOLA: ИМЯ, КОТОРОЕ РАБОТАЕТ НА ВАС</summary>
-  <section class="section section--dark" id="brand-films">
-      <div class="container">
-        <div class="section__header section__header--split reveal-up">
-          <div>
-            <div class="eyebrow eyebrow--light"><span class="dot-red"></span>О БРЕНДЕ</div>
-            
-          </div>
-          <p class="section__desc">
-            Легенда итальянской индустрии красоты с 1965 года и более 100 центров в мировых точках притяжения: Милан, Монте-Карло, Дубай, Доха, Москва. Познакомьтесь с историей дома в Италии и 30-летней эпохой лидерства в России.
-          </p>
-        </div>
-
-        <div class="cinema-grid">
-          <!-- About Brand in Italy -->
-          <article class="cinema-card reveal-up">
-            <button type="button" class="cinema-card__media inline-film js-open-cinema" data-src="https://2muchdesign-sign.github.io/topstylist-antigravity-zoom/assets/brand-films/about-italy.mp4" data-title="About Brand: Aldo Coppola Italy" data-sub="Сердце мировой моды — Милан, с 1965 года" aria-label="Смотреть видео — About Brand: Aldo Coppola Italy">
-              <video data-motion-preview src="https://2muchdesign-sign.github.io/topstylist-antigravity-zoom/assets/brand-films/previews/about-italy.mp4" poster="https://2muchdesign-sign.github.io/topstylist-antigravity-zoom/assets/brand-films/previews/about-italy-still.webp" width="384" height="216" muted loop playsinline preload="none" aria-hidden="true"></video>
-              <img class="motion-preview__fallback" data-src="https://2muchdesign-sign.github.io/topstylist-antigravity-zoom/assets/brand-films/previews/about-italy-motion.webp" alt="" width="256" height="144" hidden />
-            </button>
-            <div class="cinema-card__body">
-              <div class="cinema-card__kicker">ABOUT BRAND IN ITALY · С 1965</div>
-              <h3>Истоки в Милане</h3>
-              <p>Академия и дома красоты маэстро Альдо Коппола в Италии, колыбель революционных техник стрижки и окрашивания, по которым работает весь мир.</p>
-            </div>
-          </article>
-
-          <!-- About Brand in Russia -->
-          <article class="cinema-card reveal-up">
-            <button type="button" class="cinema-card__media inline-film js-open-cinema" data-src="https://2muchdesign-sign.github.io/topstylist-antigravity-zoom/assets/brand-films/about-russia.mp4" data-title="About Brand: Aldo Coppola Russia" data-sub="30 лет лидерства в России с 1996 года" aria-label="Смотреть видео — About Brand: Aldo Coppola Russia">
-              <video data-motion-preview src="https://2muchdesign-sign.github.io/topstylist-antigravity-zoom/assets/brand-films/previews/about-russia.mp4" poster="https://2muchdesign-sign.github.io/topstylist-antigravity-zoom/assets/brand-films/previews/about-russia-still.webp" width="384" height="216" muted loop playsinline preload="none" aria-hidden="true"></video>
-              <img class="motion-preview__fallback" data-src="https://2muchdesign-sign.github.io/topstylist-antigravity-zoom/assets/brand-films/previews/about-russia-motion.webp" alt="" width="256" height="144" hidden />
-            </button>
-            <div class="cinema-card__body">
-              <div class="cinema-card__kicker">ABOUT BRAND IN RUSSIA · С 1996</div>
-              <h3>30 лет лидерства в России</h3>
-              <p>7 флагманских центров в Москве, на Рублёвке и Новой Риге: симбиоз итальянских арт-директоров, российской школы и безупречного сервиса.</p>
-            </div>
-          </article>
-        </div>
-
+      <div class="career-hero">
         <div class="gallery-block campaign-book" id="pressGallery" aria-labelledby="campaignTitle">
           <div class="campaign-book__header">
             <span class="gallery-kicker">LOOKBOOK 2026</span>
@@ -527,10 +477,10 @@ body.draft .tbd{outline:2px solid rgba(255,196,0,.7);outline-offset:4px;cursor:h
           </div>
           <div class="campaign-book__stage" id="campaignPages">
             <figure class="campaign-book__page">
-              <button type="button" class="campaign-book__image js-lightbox-img" data-src="https://2muchdesign-sign.github.io/topstylist-antigravity-zoom/assets/press-2026/01_December_2025___San_Valentine_web.webp" data-caption="Декабрь 2025 / San Valentine · Press Campaign 2026 (Ph: Andrea Lanno)" aria-label="Открыть кадр — 01 Декабрь / San Valentine">
+              <button type="button" class="campaign-book__image js-lightbox-img" data-src="https://2muchdesign-sign.github.io/topstylist-antigravity-zoom/assets/press-2026/01_December_2025___San_Valentine_web.webp" data-caption="Декабрь 2025" aria-label="Открыть кадр — 01 Декабрь 2025">
                 <img src="https://2muchdesign-sign.github.io/topstylist-antigravity-zoom/assets/press-2026/01_December_2025___San_Valentine_web.webp" alt="December / San Valentine 2026" loading="lazy" />
               </button>
-              <figcaption><span>01</span> Декабрь / San Valentine</figcaption>
+              <figcaption><span>01</span> Декабрь 2025</figcaption>
             </figure>
             <figure class="campaign-book__page">
               <button type="button" class="campaign-book__image js-lightbox-img" data-src="https://2muchdesign-sign.github.io/topstylist-antigravity-zoom/assets/press-2026/02_February___March___April_web.webp" data-caption="Февраль — Апрель 2026 · Press Campaign" aria-label="Открыть кадр — 02 Февраль — Апрель">
@@ -591,6 +541,53 @@ body.draft .tbd{outline:2px solid rgba(255,196,0,.7);outline-offset:4px;cursor:h
             </button>
           </div>
         </div>
+        <slot name="directions"></slot>
+      </div>
+      <slot name="editorial-anchor"></slot>
+      <div class="career-editorial" role="region" aria-label="О работе в Aldo Coppola">
+<details class="career-panel">
+  <summary>ALDO COPPOLA: ИМЯ, КОТОРОЕ РАБОТАЕТ НА ВАС</summary>
+  <section class="section section--dark" id="brand-films">
+      <div class="container">
+        <div class="section__header section__header--split reveal-up">
+          <div>
+            <div class="eyebrow eyebrow--light"><span class="dot-red"></span>О БРЕНДЕ</div>
+            
+          </div>
+          <p class="section__desc">
+            Легенда итальянской индустрии красоты с 1965 года и более 100 центров в мировых точках притяжения: Милан, Монте-Карло, Дубай, Доха, Москва. Познакомьтесь с историей дома в Италии и 30-летней эпохой лидерства в России.
+          </p>
+        </div>
+
+        <div class="cinema-grid">
+          <!-- About Brand in Italy -->
+          <article class="cinema-card reveal-up">
+            <button type="button" class="cinema-card__media inline-film js-open-cinema" data-src="https://2muchdesign-sign.github.io/topstylist-antigravity-zoom/assets/brand-films/about-italy.mp4" data-title="About Brand: Aldo Coppola Italy" data-sub="Сердце мировой моды — Милан, с 1965 года" aria-label="Смотреть видео — About Brand: Aldo Coppola Italy">
+              <video data-motion-preview src="https://2muchdesign-sign.github.io/topstylist-antigravity-zoom/assets/brand-films/previews/about-italy.mp4" poster="https://2muchdesign-sign.github.io/topstylist-antigravity-zoom/assets/brand-films/previews/about-italy-still.webp" width="384" height="216" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="https://2muchdesign-sign.github.io/topstylist-antigravity-zoom/assets/brand-films/previews/about-italy-motion.webp" alt="" width="256" height="144" hidden />
+            </button>
+            <div class="cinema-card__body">
+              <div class="cinema-card__kicker">ABOUT BRAND IN ITALY · С 1965</div>
+              <h3>Истоки в Милане</h3>
+              <p>Академия и дома красоты маэстро Альдо Коппола в Италии, колыбель революционных техник стрижки и окрашивания, по которым работает весь мир.</p>
+            </div>
+          </article>
+
+          <!-- About Brand in Russia -->
+          <article class="cinema-card reveal-up">
+            <button type="button" class="cinema-card__media inline-film js-open-cinema" data-src="https://2muchdesign-sign.github.io/topstylist-antigravity-zoom/assets/brand-films/about-russia.mp4" data-title="About Brand: Aldo Coppola Russia" data-sub="30 лет лидерства в России с 1996 года" aria-label="Смотреть видео — About Brand: Aldo Coppola Russia">
+              <video data-motion-preview src="https://2muchdesign-sign.github.io/topstylist-antigravity-zoom/assets/brand-films/previews/about-russia.mp4" poster="https://2muchdesign-sign.github.io/topstylist-antigravity-zoom/assets/brand-films/previews/about-russia-still.webp" width="384" height="216" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="https://2muchdesign-sign.github.io/topstylist-antigravity-zoom/assets/brand-films/previews/about-russia-motion.webp" alt="" width="256" height="144" hidden />
+            </button>
+            <div class="cinema-card__body">
+              <div class="cinema-card__kicker">ABOUT BRAND IN RUSSIA · С 1996</div>
+              <h3>30 лет лидерства в России</h3>
+              <p>7 флагманских центров в Москве, на Рублёвке и Новой Риге: симбиоз итальянских арт-директоров, российской школы и безупречного сервиса.</p>
+            </div>
+          </article>
+        </div>
+
+
       </div>
     </section>
 </details>
@@ -1416,6 +1413,18 @@ body.draft .tbd{outline:2px solid rgba(255,196,0,.7);outline-offset:4px;cursor:h
   </div>
 
     </template>
+    <div id="career-sections" slot="editorial-anchor"></div>
+      <div class="cover-lead" slot="directions">
+        <p class="cover-sub">Создавайте красоту по&#8209;итальянски</p>
+        <a class="btn" href="#vacancies">Смотреть вакансии <span class="arr">→</span></a>
+        <span class="kicker grey dirs-l">Направления</span>
+        <p>Выберите направление. Подробности об условиях, доходе и команде — на странице вакансии.</p>
+        <div class="dirs" id="dirs"></div>
+        <a class="hero-card" id="heroCard" hidden>
+          <span><small><i></i>Открыта вакансия</small><b></b></span>
+          <span class="go">Подробнее →</span>
+        </a>
+      </div>
   </div>
 
 </section>
@@ -1615,6 +1624,14 @@ function renderList(active){
 function setDir(k){ renderFilters(k); renderList(k); }
 $('filters').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setDir(b.dataset.k); });
 setDir('all');
+const featuredCareerVacancy = VACANCIES.find(vacancy => vacancy.hot);
+if (featuredCareerVacancy) {
+  const card = $('heroCard');
+  card.href = featuredCareerVacancy.url();
+  card.querySelector('b').textContent = featuredCareerVacancy.title;
+  card.hidden = false;
+}
+
 
 /* cover: направления → фильтр вакансий */
 $('dirs').innerHTML = DIRECTIONS.map(d => `<a href="#vacancies" data-k="${d.key}">${esc(d.label)}</a>`).join('');
