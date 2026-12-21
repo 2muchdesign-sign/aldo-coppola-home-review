@@ -81,10 +81,18 @@ button{font:inherit;color:inherit}
 @keyframes blink{50%{opacity:.2}}
 
 /* ticker */
-.ticker{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0}
-.ticker-track{display:inline-flex;gap:48px;animation:marquee 46s linear infinite;font-family:var(--serif);font-size:22px;font-style:normal}
-.ticker-track span{display:inline-flex;align-items:center;gap:48px}
-.ticker-track span::after{content:"✦";font-style:normal;color:rgba(255,255,255,.6);font-size:14px}
+.ticker{background:var(--red);color:#fff;overflow:hidden;padding:14px 0;margin:0 0 clamp(32px,5vw,76px)}
+.ticker-track{display:flex;width:max-content;animation:marquee 38s linear infinite;font-family:var(--serif);font-size:clamp(18px,2.1vw,25px)}
+.ticker-group{display:flex;flex:none;gap:32px;align-items:center;margin:0;padding:0 32px 0 0;list-style:none}
+.ticker-group li{display:flex;align-items:center;gap:32px;white-space:nowrap}
+.ticker-group li::after{content:"";width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.65}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){
+  .ticker-track{width:auto;animation:none}
+  .ticker-group{flex:1;flex-wrap:wrap;justify-content:center;gap:6px 20px;padding:0 12px}
+  .ticker-group li{gap:20px}
+  .ticker-group[aria-hidden="true"]{display:none}
+}
 @keyframes marquee{to{transform:translateX(-50%)}}
 
 /* ---------- sections ---------- */
@@ -539,6 +547,7 @@ body.draft .tbd{outline:2px solid rgba(255,196,0,.7);outline-offset:4px;cursor:h
         </div>
         <slot name="directions"></slot>
       </div>
+      <slot name="centers-ticker"></slot>
       <slot name="editorial-anchor"></slot>
       <div class="career-editorial" role="region" aria-label="О работе в Aldo Coppola">
 <details class="career-panel">
@@ -1409,10 +1418,15 @@ body.draft .tbd{outline:2px solid rgba(255,196,0,.7);outline-offset:4px;cursor:h
   </div>
 
     </template>
+    <div class="ticker" slot="centers-ticker" role="region" aria-label="Центры красоты Aldo Coppola">
+      <div class="ticker-track">
+        <ul class="ticker-group"><li>Барвиха Luxury Village</li><li>Жуковка</li><li>ТЦ Юнимолл</li><li>ТЦ Времена года</li><li>Лотте Отель</li><li>БЦ ВЭБ РФ</li><li>ТЦ BoscoVesna</li></ul>
+        <ul class="ticker-group" aria-hidden="true"><li>Барвиха Luxury Village</li><li>Жуковка</li><li>ТЦ Юнимолл</li><li>ТЦ Времена года</li><li>Лотте Отель</li><li>БЦ ВЭБ РФ</li><li>ТЦ BoscoVesna</li></ul>
+      </div>
+    </div>
     <div id="career-sections" slot="editorial-anchor"></div>
       <div class="cover-lead" slot="directions">
         <p class="cover-sub">Создавайте красоту по&#8209;итальянски</p>
-        <a class="btn" href="#vacancies">Смотреть вакансии <span class="arr">→</span></a>
         <span class="kicker grey dirs-l">Направления</span>
         <p>Выберите направление. Подробности об условиях, доходе и команде — на странице вакансии.</p>
         <div class="dirs" id="dirs"></div>
@@ -1420,6 +1434,7 @@ body.draft .tbd{outline:2px solid rgba(255,196,0,.7);outline-offset:4px;cursor:h
           <span><small><i></i>Открыта вакансия</small><b></b></span>
           <span class="go">Подробнее →</span>
         </a>
+        <a class="btn" id="allCareerVacancies" href="#vacancies">Смотреть все вакансии <span class="arr">→</span></a>
       </div>
   </div>
 
@@ -1620,6 +1635,7 @@ function renderList(active){
 function setDir(k){ renderFilters(k); renderList(k); }
 $('filters').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setDir(b.dataset.k); });
 setDir('all');
+$('allCareerVacancies').addEventListener('click', () => setDir('all'));
 const featuredCareerVacancy = VACANCIES.find(vacancy => vacancy.hot);
 if (featuredCareerVacancy) {
   const card = $('heroCard');
