@@ -129,7 +129,7 @@
     var moved = false;
 
     rail.addEventListener('mousedown', function (e) {
-      if (e.target.closest('button:not(.work-card__open, .media-card--video, .reel-card--preview)')) return;
+      if (e.target.closest('button:not(.work-card__open, .media-card--video, .reel-card--preview, .highlight-card)')) return;
       isDown = true;
       moved = false;
       startX = e.pageX;
@@ -320,115 +320,13 @@
     });
   });
 
-  // One campaign page on phones, facing pages on wider screens.
-  var book = editorial.getElementById('pressGallery');
-  var bookStage = editorial.getElementById('campaignPages');
-  var bookPages = Array.from(bookStage.children);
-  var bookControls = book.querySelector('.campaign-book__controls');
-  var bookCounter = book.querySelector('[data-book-counter]');
-  var autoplayButton = book.querySelector('[data-book-autoplay]');
-  var twoPages = window.matchMedia('(min-width: 760px)');
-  var hovering = window.matchMedia('(hover: hover)');
-  var bookIndex = 0;
-  var bookInView = false;
-  var autoplay = !reducedMotion.matches;
-  var bookGesture;
-  var suppressBookClick = false;
-  var bookTimer;
 
-  function showBookPages(nextIndex, animate) {
-    var pageCount = twoPages.matches ? 2 : 1;
-    bookIndex = (nextIndex + bookPages.length) % bookPages.length;
-    bookPages.forEach(function (page, index) {
-      var distance = (index - bookIndex + bookPages.length) % bookPages.length;
-      page.hidden = distance >= pageCount;
-      page.classList.remove('is-turning');
-      if (distance <= pageCount) page.querySelector('img').loading = 'eager';
-    });
-    if (animate && !reducedMotion.matches) {
-      var turningPage = bookPages[bookIndex];
-      void turningPage.offsetWidth;
-      turningPage.classList.add('is-turning');
-    }
-    var endIndex = Math.min(bookIndex + pageCount, bookPages.length);
-    bookCounter.textContent = String(bookIndex + 1).padStart(2, '0')
-      + (endIndex > bookIndex + 1 ? '–' + String(endIndex).padStart(2, '0') : '')
-      + ' / ' + String(bookPages.length).padStart(2, '0');
+  var highlightRail = editorial.getElementById('highlightGallery');
+  var highlightControls = editorial.querySelector('.highlight-strip__controls');
+  function syncHighlightControls() {
+    highlightControls.hidden = highlightRail.scrollWidth <= highlightRail.clientWidth + 1;
+    updateGalleryUI(highlightRail);
   }
-
-  function turnBook(direction) {
-    var step = twoPages.matches ? 2 : 1;
-    var target = bookIndex + direction * step;
-    if (target >= bookPages.length) target = 0;
-    if (target < 0) target = Math.floor((bookPages.length - 1) / step) * step;
-    showBookPages(target, true);
-  }
-
-  function syncAutoplay() {
-    autoplayButton.setAttribute('aria-pressed', String(autoplay));
-    autoplayButton.disabled = reducedMotion.matches;
-    window.clearInterval(bookTimer);
-    if (!autoplay || !bookInView || document.hidden) return;
-    bookTimer = window.setInterval(function () {
-      if (modal.classList.contains('is-open')
-        || bookStage.contains(editorial.activeElement)
-        || (hovering.matches && book.matches(':hover'))) return;
-      turnBook(1);
-    }, 4200);
-  }
-
-  book.querySelector('[data-book-prev]').addEventListener('click', function () {
-    turnBook(-1);
-    syncAutoplay();
-  });
-  book.querySelector('[data-book-next]').addEventListener('click', function () {
-    turnBook(1);
-    syncAutoplay();
-  });
-  autoplayButton.addEventListener('click', function () {
-    autoplay = !autoplay;
-    syncAutoplay();
-  });
-  bookStage.addEventListener('pointerdown', function (event) {
-    if (event.pointerType === 'touch' && event.isPrimary) {
-      bookGesture = { x: event.clientX, y: event.clientY };
-      suppressBookClick = false;
-    }
-  });
-  bookStage.addEventListener('pointercancel', function () {
-    bookGesture = undefined;
-  });
-  bookStage.addEventListener('pointerup', function (event) {
-    if (!bookGesture) return;
-    var dx = event.clientX - bookGesture.x;
-    var dy = event.clientY - bookGesture.y;
-    bookGesture = undefined;
-    if (Math.abs(dx) < 36 || Math.abs(dx) <= Math.abs(dy) * 1.4) return;
-    suppressBookClick = true;
-    turnBook(dx < 0 ? 1 : -1);
-    syncAutoplay();
-  });
-  bookStage.addEventListener('click', function (event) {
-    if (!suppressBookClick || event.detail === 0) return;
-    suppressBookClick = false;
-    event.preventDefault();
-    event.stopPropagation();
-  }, true);
-  twoPages.addEventListener('change', function () {
-    showBookPages(twoPages.matches ? bookIndex - bookIndex % 2 : bookIndex, false);
-  });
-  reducedMotion.addEventListener('change', function () {
-    autoplay = !reducedMotion.matches;
-    syncAutoplay();
-  });
-  document.addEventListener('visibilitychange', syncAutoplay);
-  new IntersectionObserver(function (entries) {
-    bookInView = entries[0].isIntersecting;
-    syncAutoplay();
-  }, { threshold: 0.3 }).observe(bookStage);
-  book.classList.add('is-enhanced');
-  bookControls.hidden = false;
-  showBookPages(0, false);
-  syncAutoplay();
-
+  syncHighlightControls();
+  new ResizeObserver(syncHighlightControls).observe(highlightRail);
 })();

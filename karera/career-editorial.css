@@ -2747,27 +2747,22 @@ a {
 .career-panel > .section { padding-block: clamp(20px, 4vw, 56px); }
 .career-panel .reveal-up { opacity: 1; transform: none; }
 
-.career-hero {
-  width: min(94%, 1440px);
-  margin: clamp(24px, 4vw, 56px) auto clamp(28px, 5vw, 64px);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+.career-hero.highlight-strip {
+  --font-display: "PT Sans Narrow", sans-serif;
+  --font-body: "Manrope", sans-serif;
+  padding-block: clamp(24px, 3.5vw, 48px);
 }
-.career-hero .campaign-book {
-  --paper: #f5f5f5;
-  --page-height: clamp(260px, 35vw, 490px);
-  min-width: 0;
-  margin: 0;
-  padding: clamp(12px, 2vw, 24px);
-  background: var(--bg-dark);
-  color: var(--white);
-}
-.career-hero .gallery-title { color: inherit; margin: 0; }
-.career-hero .campaign-book__image { padding: clamp(6px, 1vw, 14px); }
-.career-hero .gallery-counter { color: #ddd; }
-.career-hero .gal-btn { color: #fff; border-color: #fff; }
-.career-hero .gal-btn[data-book-next] { background: var(--red); border-color: var(--red); }
-.career-hero .gal-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-@media (max-width: 759px) {
-  .career-hero .campaign-book { --page-height: clamp(270px, 93vw, 490px); }
+.career-hero .container { width: min(94%, 1180px); padding: 0; }
+.career-hero .highlight-card__caption { font-family: var(--font-body); }
+@media (min-width: 900px) {
+  .career-hero .highlight-strip__rail {
+    display: grid;
+    grid-auto-flow: unset;
+    grid-auto-columns: unset;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(10px, 1.15vw, 15px);
+  }
+  .career-hero .highlight-card { width: 100%; }
+  .career-hero .highlight-card__caption strong { font-size: clamp(20px, 2vw, 27px); }
+  .career-hero .highlight-card__caption span { font-size: clamp(12px, 1.1vw, 15px); }
 }
