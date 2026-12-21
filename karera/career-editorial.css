@@ -2751,9 +2751,7 @@ a {
   width: min(94%, 1440px);
   margin: clamp(24px, 4vw, 56px) auto clamp(28px, 5vw, 64px);
   display: grid;
-  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
-  gap: clamp(24px, 4vw, 56px);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
 }
 .career-hero .campaign-book {
   --paper: #f5f5f5;
@@ -2771,7 +2769,5 @@ a {
 .career-hero .gal-btn[data-book-next] { background: var(--red); border-color: var(--red); }
 .career-hero .gal-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @media (max-width: 759px) {
-  .career-hero { grid-template-columns: minmax(0, 1fr); }
-  .career-hero slot { order: -1; }
   .career-hero .campaign-book { --page-height: clamp(270px, 93vw, 490px); }
 }

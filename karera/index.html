@@ -425,7 +425,8 @@ body.draft .tbd{outline:2px solid rgba(255,196,0,.7);outline-offset:4px;cursor:h
 .cover-grid{display:block}
 .career-quote .pull{margin:0;padding:clamp(28px,6vw,80px) 0}
 #career-sections{scroll-margin-top:120px}
-.hero-card[hidden]{display:none}
+.ticker[slot="centers-ticker"]{margin-top:clamp(28px,5vw,68px)}
+#vacancies .feat .ask{justify-content:flex-end}
 </style>
 <link rel="icon" type="image/png" href="/aldo-coppola-home-review/_ac/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -545,8 +546,8 @@ body.draft .tbd{outline:2px solid rgba(255,196,0,.7);outline-offset:4px;cursor:h
             </button>
           </div>
         </div>
-        <slot name="directions"></slot>
       </div>
+      <slot name="vacancies"></slot>
       <slot name="centers-ticker"></slot>
       <slot name="editorial-anchor"></slot>
       <div class="career-editorial" role="region" aria-label="О работе в Aldo Coppola">
@@ -1425,30 +1426,8 @@ body.draft .tbd{outline:2px solid rgba(255,196,0,.7);outline-offset:4px;cursor:h
       </div>
     </div>
     <div id="career-sections" slot="editorial-anchor"></div>
-      <div class="cover-lead" slot="directions">
-        <p class="cover-sub">Создавайте красоту по&#8209;итальянски</p>
-        <span class="kicker grey dirs-l">Направления</span>
-        <p>Выберите направление. Подробности об условиях, доходе и команде — на странице вакансии.</p>
-        <div class="dirs" id="dirs"></div>
-        <a class="hero-card" id="heroCard" hidden>
-          <span><small><i></i>Открыта вакансия</small><b></b></span>
-          <span class="go">Подробнее →</span>
-        </a>
-        <a class="btn" id="allCareerVacancies" href="#vacancies">Смотреть все вакансии <span class="arr">→</span></a>
-      </div>
-  </div>
-
-</section>
-
-<div class="career-quote"><div class="wrap">
-  <div class="pull rv">
-        <div class="q">“</div>
-        <blockquote>Работа здесь — часть fashion-индустрии, а&nbsp;не&nbsp;просто услуга.</blockquote>
-      </div>
-</div></div>
-
 <!-- ============ № 02 ВАКАНСИИ ============ -->
-<section class="mist" id="vacancies">
+<section class="mist" id="vacancies" slot="vacancies">
   <div class="wrap">
     <div class="sec-head rv">
       <div class="sec-no">№ 02<b>Вакансии</b></div>
@@ -1461,6 +1440,15 @@ body.draft .tbd{outline:2px solid rgba(255,196,0,.7);outline-offset:4px;cursor:h
     <div class="packs rv" id="vlist"></div>
   </div>
 </section>
+  </div>
+</section>
+
+<div class="career-quote"><div class="wrap">
+  <div class="pull rv">
+        <div class="q">“</div>
+        <blockquote>Работа здесь — часть fashion-индустрии, а&nbsp;не&nbsp;просто услуга.</blockquote>
+      </div>
+</div></div>
 
 <!-- ============ № 10 ОТЗЫВЫ ============ -->
 <section class="mist" id="stories">
@@ -1589,8 +1577,7 @@ const VACANCIES = [
   {
     cat: 'salon',
     title: 'Топ-стилист',
-    text: 'Для мастеров с именем и опытом в премиум-сегменте. Обучение в Милане, люкс-материалы и клиенты, которые ходят к своему мастеру годами.',
-    facts: [{ b: '15–30', s: 'тыс ₽ в день' }, { b: '2/2', s: 'график' }, { b: 'Милан', s: 'обучение' }],
+    text: 'Для мастеров с именем и опытом в премиум-сегменте.',
     url: () => CONFIG.links.topStylist,
     hot: true
   }
@@ -1617,8 +1604,7 @@ function renderList(active){
       <span class="kicker">${esc(labelOf(v.cat))}</span>
       <h3><em>${esc(v.title)}</em></h3>
       <p class="who">${esc(v.text)}</p>
-      ${(v.facts || []).length ? `<div class="meta">${v.facts.map(f => `<div><b class="num">${esc(f.b)}</b>${esc(f.s)}</div>`).join('')}</div>` : ''}
-      <div class="ask"><b>Доход, команда, обучение</b><span class="go">Подробнее о вакансии →</span></div>
+      <div class="ask"><span class="go">Подробнее о вакансии →</span></div>
     </a>`).join('');
   if (!list.length){
     html += `<div class="empty"><b>Сейчас в направлении «${esc(labelOf(active))}» нет открытых позиций.</b> Пришлите резюме в HR — мы свяжемся, когда откроется вакансия.</div>`;
@@ -1635,20 +1621,6 @@ function renderList(active){
 function setDir(k){ renderFilters(k); renderList(k); }
 $('filters').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setDir(b.dataset.k); });
 setDir('all');
-$('allCareerVacancies').addEventListener('click', () => setDir('all'));
-const featuredCareerVacancy = VACANCIES.find(vacancy => vacancy.hot);
-if (featuredCareerVacancy) {
-  const card = $('heroCard');
-  card.href = featuredCareerVacancy.url();
-  card.querySelector('b').textContent = featuredCareerVacancy.title;
-  card.hidden = false;
-}
-
-
-/* cover: направления → фильтр вакансий */
-$('dirs').innerHTML = DIRECTIONS.map(d => `<a href="#vacancies" data-k="${d.key}">${esc(d.label)}</a>`).join('');
-$('dirs').addEventListener('click', e => { const a = e.target.closest('a'); if (a) setDir(a.dataset.k); });
-
 /* ---------- mobile CTA, reveal ---------- */
 const mcta = $('mcta'), vac = $('vacancies');
 const onScroll = () => {
