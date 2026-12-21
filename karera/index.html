@@ -414,6 +414,9 @@ body.draft .tbd{outline:2px solid rgba(255,196,0,.7);outline-offset:4px;cursor:h
   .ladder ol{grid-template-columns:1fr}
   .ladder li+li{border-left:0;border-top:1px solid var(--ink)}
 }
+.cover-grid{display:block}
+.career-quote .pull{margin:0;padding:clamp(28px,6vw,80px) 0}
+#careerEditorial{scroll-margin-top:120px}
 </style>
 <link rel="icon" type="image/png" href="/aldo-coppola-home-review/_ac/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -437,30 +440,13 @@ body.draft .tbd{outline:2px solid rgba(255,196,0,.7);outline-offset:4px;cursor:h
     <button class="ach-burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="ach-nav"><span></span></button>
   </div>
 </header>
-<!--
-  ================================================================
-  СТРАНИЦА «КАРЬЕРА» v3 — вёрстка в стиле лендинга Indoor TV.
-
-  КАК ДОБАВИТЬ ВАКАНСИЮ: допишите объект в массив VACANCIES
-  в <script> внизу страницы. Фильтры и счётчики обновятся сами.
-
-  ФОТО И ВИДЕО: объект MEDIA в <script>. Файлы берутся из папки
-  лендинга «Топ-стилист» v2 (MEDIA_BASE). При публикации на
-  Битриксе — заменить MEDIA_BASE и CONFIG.links на пути сайта.
-
-  ЖЁЛТЫЕ РАМКИ (класс tbd) — что проверить или согласовать.
-  ================================================================
--->
-
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#cover"><b>ALDO COPPOLA</b> <i>Карьера</i></a>
     <nav class="nav" aria-label="Разделы">
-      <a href="#about">Бренд</a>
+      <a href="#careerEditorial">О работе в Aldo Coppola</a>
       <a href="#vacancies">Вакансии</a>
-      <a href="#salons">Центры красоты</a>
-      <a href="#comfort">Условия</a>
-      <a href="#growth">Развитие</a>
+      <a href="#benefits">Условия</a>
       <a href="#stories">Отзывы</a>
     </nav>
     <a class="btn sm" href="#vacancies">Вакансии <span class="arr">→</span></a>
@@ -478,28 +464,6 @@ body.draft .tbd{outline:2px solid rgba(255,196,0,.7);outline-offset:4px;cursor:h
     <h1 class="masthead"><span>Ваша карьера </span><span>в Aldo Coppola</span></h1>
 
     <div class="cover-grid">
-      <div class="coverlines">
-        <div class="coverline rv">
-          <div class="big num"><sup>с</sup>1965</div>
-          <p>итальянская школа и Академия в Милане</p>
-        </div>
-        <div class="coverline rv">
-          <div class="big num">7</div>
-          <p>центров красоты в Москве и Подмосковье, в России с 1996</p>
-        </div>
-      </div>
-
-      <div class="cover-stage rv">
-        <figure class="cover-fig">
-          <img id="heroImg" alt="Пресс-кампания Aldo Coppola 2026" fetchpriority="high">
-          <figcaption><span>Пресс-кампания 2026</span><span>Милан · Москва</span></figcaption>
-        </figure>
-        <a class="hero-card" id="heroCard" href="https://topstylist-antigravity.praiseworthycanopy2.chatgpt.site/">
-          <span><small><i></i>Открыта вакансия</small><b>Топ-стилист</b></span>
-          <span class="go">Подробнее →</span>
-        </a>
-      </div>
-
       <div class="cover-lead">
         <p class="cover-sub">Создавайте красоту по&#8209;итальянски</p>
         <a class="btn" href="#vacancies">Смотреть вакансии <span class="arr">→</span></a>
@@ -1454,60 +1418,14 @@ body.draft .tbd{outline:2px solid rgba(255,196,0,.7);outline-offset:4px;cursor:h
     </template>
   </div>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span>Barvikha Luxury Village</span><span>Жуковка</span><span>ТЦ Юнимолл</span><span>ТЦ Времена года</span><span>Лотте Отель</span><span>БЦ ВЭБ РФ</span><span>ТЦ BoscoVesna</span>
-      <span>Barvikha Luxury Village</span><span>Жуковка</span><span>ТЦ Юнимолл</span><span>ТЦ Времена года</span><span>Лотте Отель</span><span>БЦ ВЭБ РФ</span><span>ТЦ BoscoVesna</span>
-    </div>
-  </div>
 </section>
 
-<!-- ============ № 01 О БРЕНДЕ ============ -->
-<section id="about">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div class="sec-no">№ 01<b>Итальянские центры красоты</b></div>
-      <div>
-        <h2>Итальянские <em>центры красоты</em></h2>
-        <p class="dek">Aldo Coppola вывел парикмахерское искусство на подиум и сделал его частью высокой моды. Более 100 центров красоты в Милане, Монте-Карло, Дубае, Дохе, Москве и других городах. В России — с 1996 года.</p>
-      </div>
-    </div>
-
-    <div class="editorial">
-      <div class="spacer"></div>
-      <div class="col rv">
-        <span class="kicker">Имя</span>
-        <h3>Имя, которое работает на&nbsp;вас</h3>
-        <p class="dropcap">Aldo Coppola знают в индустрии, в глянце и в fashion-среде. Принадлежность к бренду — статус, который остаётся с вами.</p>
-      </div>
-      <div class="col rv">
-        <span class="kicker">Стабильность</span>
-        <h3>Здесь остаются надолго</h3>
-        <p>Многие коллеги работают в компании 15–20 лет. Клиенты ходят к своему мастеру годами — и мастер растёт вместе с ними.</p>
-      </div>
-      <div class="col rv">
-        <span class="kicker">Своё</span>
-        <h3>Своё, а&nbsp;не&nbsp;чужое</h3>
-        <p>Собственные линии профессиональных средств, запатентованные инструменты и Академия в Милане.</p>
-      </div>
-
-      <div class="pull rv">
+<div class="career-quote"><div class="wrap">
+  <div class="pull rv">
         <div class="q">“</div>
         <blockquote>Работа здесь — часть fashion-индустрии, а&nbsp;не&nbsp;просто услуга.</blockquote>
       </div>
-    </div>
-
-    <div class="press rv">
-      <div class="press-head">
-        <span class="kicker">Пресс-кампания Aldo Coppola 2026</span>
-        <span class="press-note">Нажмите на кадр, чтобы открыть его крупно</span>
-      </div>
-      <div class="full-bleed">
-        <div class="carousel story clean" data-key="press"></div>
-      </div>
-    </div>
-  </div>
-</section>
+</div></div>
 
 <!-- ============ № 02 ВАКАНСИИ ============ -->
 <section class="mist" id="vacancies">
@@ -1524,205 +1442,6 @@ body.draft .tbd{outline:2px solid rgba(255,196,0,.7);outline-offset:4px;cursor:h
   </div>
 </section>
 
-<!-- ============ № 03 КЛИЕНТЫ ============ -->
-<section class="clients" id="clients">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div class="sec-no">№ 03<b>Клиенты</b></div>
-      <div>
-        <h2>Клиенты, с&nbsp;которыми <em>интересно работать</em></h2>
-        <p class="dek">Предприниматели, топ-менеджеры, селебрити, жители Рублёвки и Новой Риги. Многие ходят к своему мастеру годами.</p>
-      </div>
-    </div>
-    <div class="specs rv">
-      <div class="spec hl"><b class="num">80<small>%</small></b><span>посетивших центры сети в январе–сентябре 2026 года — постоянные</span></div>
-      <div class="spec"><b class="num">~30<small>тыс ₽</small></b><span>средний чек</span></div>
-      <div class="spec"><b class="num">12+<small>лет</small></b><span>к нам ходит каждый четвёртый клиент</span></div>
-    </div>
-    <p class="note rv">Данные сети за январь–сентябрь 2026 года.</p>
-    <div class="conds rv">
-      <div class="cond"><span class="idx">i.</span><h3>Запись, которую <em>не&nbsp;нужно добывать</em></h3><p>Сильная база постоянных клиентов. Администраторы распределяют новых клиентов с учётом специализации мастера.</p></div>
-      <div class="cond"><span class="idx">ii.</span><h3>Деликатность <em>как&nbsp;стандарт</em></h3><p>Многие клиенты публичны. Конфиденциальность для нас базовое правило.</p></div>
-      <div class="cond"><span class="idx">iii.</span><h3>Доверие <em>центру красоты целиком</em></h3><p>Поэтому мы одинаково строго отбираем стилистов, косметологов, мастеров маникюра и ухода.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ № 04 КОМАНДА ============ -->
-<section class="mist" id="team">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div class="sec-no">№ 04<b>Работать с равными</b></div>
-      <div>
-        <h2>Работать <em>с&nbsp;равными</em></h2>
-        <p class="dek">Одни мастера выросли внутри Aldo Coppola, другие пришли со своим опытом. Всех объединяет высокий уровень мастерства, и для опытного стилиста возможность работать в такой команде ценна сама по себе.</p>
-      </div>
-    </div>
-    <div class="split">
-      <div class="spacer"></div>
-      <div class="stack rv">
-        <div class="cond"><h3>Итальянские арт-директора <em>в&nbsp;Москве</em></h3><p>Джампаоло Марини (ТЦ BoscoVesna), Альберто Санвидо (Жуковка), Джузеппе Кастальди (ТЦ Времена года), Робертино Роди (Юнимолл), Франческо Монтани — арт-директор Академии в Москве.</p></div>
-        <div class="cond"><span class="kicker grey">Обмен опытом</span><h3>Здесь растут <em>вместе</em></h3><p>Стилисты, вернувшиеся из Милана, сами учат коллег новым коллекциям.</p></div>
-        <div class="cond"><span class="kicker grey">Образ в связке</span><h3>Стилист и врач — <em>одна команда</em></h3><p>В центрах красоты есть эстетическая и врачебная косметология. Стилист и врач-косметолог работают с клиентом вместе.</p></div>
-      </div>
-      <div class="rv"><div class="carousel" data-key="team"></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ № 05 ЦЕНТРЫ КРАСОТЫ: ВИРТУАЛЬНЫЙ ТУР ============ -->
-<section class="tour" id="salons">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div class="sec-no">№ 05<b>Виртуальный тур</b></div>
-      <div>
-        <h2>Загляните <em>внутрь</em></h2>
-        <p class="dek">Интерьеры создавались вместе с Филиппом Старком и Каримом Рашидом. Короткие видео-прогулки: залы, зоны ожидания и рабочие места.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="tr-viewport rv">
-    <div class="tr-track" id="tourTrack">
-      <figure class="tr-slide" data-file="zhukovka">
-        <div class="tr-frame"><img alt="Центр красоты Aldo Coppola в Жуковке" loading="lazy"><button class="tr-play" type="button" aria-label="Смотреть тур: Жуковка"><span></span></button></div>
-        <figcaption><span class="tr-idx">01</span><span class="tr-name">Жуковка</span><span class="tr-meta">Рублёвка · 1:38</span></figcaption>
-      </figure>
-      <figure class="tr-slide" data-file="novinsky">
-        <div class="tr-frame"><img alt="Центр красоты Aldo Coppola в БЦ ВЭБ РФ" loading="lazy"><button class="tr-play" type="button" aria-label="Смотреть тур: БЦ ВЭБ РФ"><span></span></button></div>
-        <figcaption><span class="tr-idx">02</span><span class="tr-name">БЦ ВЭБ РФ</span><span class="tr-meta">Новинский бульвар · 0:54</span></figcaption>
-      </figure>
-      <figure class="tr-slide" data-file="barvikha">
-        <div class="tr-frame"><img alt="Центр красоты Aldo Coppola в Барвихе" loading="lazy"><button class="tr-play" type="button" aria-label="Смотреть тур: Барвиха"><span></span></button></div>
-        <figcaption><span class="tr-idx">03</span><span class="tr-name">Барвиха</span><span class="tr-meta">Рублёвка · 1:01</span></figcaption>
-      </figure>
-      <figure class="tr-slide" data-file="vesna">
-        <div class="tr-frame"><img alt="Центр красоты Aldo Coppola в ТЦ BoscoVesna" loading="lazy"><button class="tr-play" type="button" aria-label="Смотреть тур: ТЦ BoscoVesna"><span></span></button></div>
-        <figcaption><span class="tr-idx">04</span><span class="tr-name">ТЦ BoscoVesna</span><span class="tr-meta">Новый Арбат · 0:34</span></figcaption>
-      </figure>
-      <figure class="tr-slide" data-file="unimall">
-        <div class="tr-frame"><img alt="Центр красоты Aldo Coppola в Юнимолле" loading="lazy"><button class="tr-play" type="button" aria-label="Смотреть тур: Юнимолл"><span></span></button></div>
-        <figcaption><span class="tr-idx">05</span><span class="tr-name">Юнимолл</span><span class="tr-meta">Новая Рига · 0:27</span></figcaption>
-      </figure>
-    </div>
-  </div>
-
-  <div class="wrap">
-    <div class="tr-nav">
-      <div class="tr-tabs" id="tourTabs">
-        <button type="button" class="on">Жуковка</button>
-        <button type="button">БЦ ВЭБ РФ</button>
-        <button type="button">Барвиха</button>
-        <button type="button">ТЦ BoscoVesna</button>
-        <button type="button">Юнимолл</button>
-      </div>
-      <div class="tr-ctrl">
-        <span class="tr-count num" id="tourCount">01 / 05</span>
-        <button type="button" class="arrow" id="tourPrev" aria-label="Предыдущий центр красоты">←</button>
-        <button type="button" class="arrow" id="tourNext" aria-label="Следующий центр красоты">→</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ № 06 АДРЕСА (тёмный разворот) ============ -->
-<section class="spread" id="network">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div class="sec-no">№ 06<b>Адреса</b></div>
-      <div>
-        <h2>Семь центров красоты.<br><em>Выберите свой.</em></h2>
-        <p class="dek">Рублёвка, Новая Рига и центр Москвы. Обсудим на встрече, где вам удобнее работать, — переход между центрами красоты сети тоже возможен.</p>
-      </div>
-    </div>
-    <div class="career-centers rv" id="salonGrid"></div>
-  </div>
-</section>
-
-<!-- ============ № 07 РАБОЧЕЕ МЕСТО ============ -->
-<section id="comfort">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div class="sec-no">№ 07<b>Рабочее место</b></div>
-      <div>
-        <h2>Материалы, свет <em>и&nbsp;время на&nbsp;клиента</em></h2>
-        <p class="dek">Для специалиста главное — на чём и в каких условиях он работает. Мы так к этому и относимся.</p>
-      </div>
-    </div>
-    <div class="lists rv">
-      <div class="spacer"></div>
-      <div class="lst">
-        <span class="kicker">Для вас</span>
-        <ul>
-          <li><b>Материалы люкс-класса</b><span>Собственные линии бренда и Davines, Kevin.Murphy, Wella, Lebel, L'Oréal Professionnel. Материалы предоставляет центр красоты.</span></li>
-          <li><b>Инструменты и свет</b><span>Запатентованные аксессуары Aldo Coppola. Освещение, близкое к дневному: оттенок на волосах такой же, как на улице.</span></li>
-          <li><b>Удобное рабочее место</b><span>У каждого мастера своё рабочее место. В рабочих зонах достаточно пространства, предусмотрена вентиляция.</span></li>
-          <li><b>Команда поддержки</b><span>Администраторы ведут запись, напоминания и переносы. Встреча клиента, напитки и гардероб — тоже на команде.</span></li>
-        </ul>
-      </div>
-      <div class="lst">
-        <span class="kicker">Параллельный сервис</span>
-        <ul>
-          <li><span>Пока вы работаете с волосами, клиент может выбрать маникюр, SPA-уход или косметологические услуги.</span></li>
-          <li><b>VIP-кабинет в каждом центре красоты</b><span>Приватная работа для публичных клиентов и тех, кто ценит тишину.</span></li>
-          <li><b>Парковка</b><span>Клиенту не нужно искать место и следить за временем.</span></li>
-          <li><b>Еда и напитки по заказу</b><span>Обед, кофе, чай, вода. Клиент может провести в центре красоты полдня без дискомфорта.</span></li>
-        </ul>
-      </div>
-    </div>
-    <div class="full-bleed rv" style="margin-top:clamp(48px,6vw,80px)">
-      <div class="carousel tri" data-key="comfort"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ № 08 РАЗВИТИЕ (тёмный разворот) ============ -->
-<section class="spread" id="growth">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div class="sec-no">№ 08<b>Развитие</b></div>
-      <div>
-        <h2>От подиума Милана <em>к&nbsp;вашему креслу</em> в&nbsp;Москве</h2>
-        <p class="dek">Мы развиваем всех специалистов. Стилисты Aldo Coppola Россия первыми видят новые коллекции бренда в Милане и привозят их в Москву раньше рынка.</p>
-      </div>
-    </div>
-    <div class="conds rv">
-      <div class="cond"><span class="idx">i.</span><h3>Шоу новых коллекций <em>в&nbsp;Милане</em></h3><p>Дважды в год: презентация трендов на сцене миланского театра, образы на моделях вживую.</p></div>
-      <div class="cond"><span class="idx">ii.</span><h3>Обучение у <em>итальянских мастеров</em></h3><p>Миланская Академия показывает тренды, разработчик рецептур рассказывает о средствах бренда. Каждый возвращается с технологией коллекции в руках.</p></div>
-      <div class="cond"><span class="idx">iii.</span><h3>Академия <em>в&nbsp;Москве</em></h3><p>Вернувшиеся стилисты и арт-директора учат коллег на болванках и живых моделях. Диплом международного образца.</p></div>
-    </div>
-    <div class="ladder rv">
-      <span class="kicker">Путь стилиста внутри сети</span>
-      <ol>
-        <li><em>01</em><b>Топ-стилист</b><span>Сильная запись, сложные услуги, поездки в Милан</span></li>
-        <li><em>02</em><b>Арт-стилист</b><span>Ведущий мастер центра красоты, наставник для команды</span></li>
-        <li><em>03</em><b>Арт-директор</b><span>Стиль и качество центра красоты или направления</span></li>
-        <li><em>04</em><b>Педагог Академии</b><span>Своя программа и своё имя в обучении сети</span></li>
-      </ol>
-    </div>
-    <div class="deal rv">
-      <div class="big num"><small>Live-Show в Милане</small>2×&nbsp;в&nbsp;год</div>
-      <p>Дважды в год стилисты видят новые коллекции на сцене Милана. Вопросы об обучении — в Академию Aldo Coppola: <a href="mailto:school@aldocoppola.ru">school@aldocoppola.ru</a> · <a href="tel:+74954450021">+7&nbsp;495&nbsp;445-00-21</a></p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ № 09 ЖИЗНЬ БРЕНДА ============ -->
-<section id="life">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div class="sec-no">№ 09<b>Жизнь бренда</b></div>
-      <div>
-        <h2>Подиум, бэкстейдж, <em>обложки</em></h2>
-        <p class="dek">Live-Show в Милане дважды в год, показы Chanel, Chapurin, Alena Akhmadullina, Yanina, YANA в России, публикации в Vogue Italia, Elle, Forbes и «РБК Стиль». Нажмите на кадр, чтобы открыть его крупно.</p>
-      </div>
-    </div>
-    <div class="full-bleed rv">
-      <div class="carousel story" data-key="life"></div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ № 10 ОТЗЫВЫ ============ -->
 <section class="mist" id="stories">
   <div class="wrap">
@@ -1733,7 +1452,7 @@ body.draft .tbd{outline:2px solid rgba(255,196,0,.7);outline-offset:4px;cursor:h
         <p class="dek">Те, кто пришёл с именем и опытом, и те, кто работает у нас много лет.</p>
       </div>
     </div>
-    <div class="quotes rv tbd" title="Отзывы взяты с лендинга «Топ-стилист». Подтвердить имена и согласие мастеров; добавить отзывы косметологов и администраторов">
+    <div class="quotes rv">
       <figure><div><div class="q">“</div><blockquote>Перешла из частной студии. Через три месяца моя запись была заполнена на две недели вперёд, а доход вырос.</blockquote></div><figcaption><b>Анна К.</b>Топ-стилист · ТЦ Времена года · с 2022</figcaption></figure>
       <figure><div><div class="q">“</div><blockquote>Работаю здесь больше пятнадцати лет. Мои клиенты ходят ко мне годами, и меня всё устраивает.</blockquote></div><figcaption><b>Марина С.</b>Колорист · Жуковка · с 2008</figcaption></figure>
       <figure><div><div class="q">“</div><blockquote>Пришёл с именем, а здесь получил показы, съёмки и поездки в Милан.</blockquote></div><figcaption><b>Дмитрий Л.</b>Топ-стилист · с 2019</figcaption></figure>
@@ -1769,8 +1488,7 @@ body.draft .tbd{outline:2px solid rgba(255,196,0,.7);outline-offset:4px;cursor:h
       <div class="rv" id="hiring">
         <div class="sec-no" style="max-width:200px">№ 12<b>Как мы нанимаем</b></div>
         <h2>Четыре шага<br><em>до&nbsp;первого дня</em></h2>
-        <p class="lead">Без длинных анкет. Знакомство конфиденциально: ваш текущий работодатель о нём не узнает. Первая встреча ни к чему не обязывает.</p>
-        <ol class="steps tbd" title="Сверить с реальным процессом найма по каждому направлению">
+        <ol class="steps">
           <li><b>01</b><span><b>Отклик</b> — на странице вакансии, на hh.ru или письмом в HR</span></li>
           <li><b>02</b><span><b>Звонок</b> — короткий разговор об опыте и ожиданиях</span></li>
           <li><b>03</b><span><b>Встреча в центре красоты</b> — покажем рабочее место, материалы и инструменты. Познакомим с командой и проведём тестирование навыков.</span></li>
@@ -1828,34 +1546,16 @@ body.draft .tbd{outline:2px solid rgba(255,196,0,.7);outline-offset:4px;cursor:h
 </footer>
 
 <a class="btn m-cta" id="mcta" href="#vacancies">Открытые вакансии <span class="arr">→</span></a>
-<button class="draft-toggle" id="draftToggle" type="button">Пометки: вкл</button>
-
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр медиа">
-  <button class="x" id="lbx" aria-label="Закрыть">×</button>
-  <button class="lp" id="lbp" aria-label="Предыдущее">←</button>
-  <div class="stage" id="lbs"></div>
-  <button class="ln" id="lbn" aria-label="Следующее">→</button>
-  <div class="lcap" id="lbc"></div>
-</div>
-
 <script>
 /* ================================================================
    НАСТРОЙКИ
    ================================================================ */
 const CONFIG = {
-  draft: true,   // true — пометки «уточнить»; false — для публикации
   links: {
     topStylist: 'https://topstylist-antigravity.praiseworthycanopy2.chatgpt.site/'
   }
 };
-// Фото и видео берутся из папки лендинга «Топ-стилист» v2.
-// Локально — соседняя папка; на GitHub Pages — опубликованный лендинг v2.
-const MEDIA_BASE = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
-  ? '../aldo-coppola-top-stylist-v2/media/'
-  : 'https://2muchdesign-sign.github.io/aldo-coppola-top-stylist-v2/media/';
-
-/* ================================================================
-   НАПРАВЛЕНИЯ И ВАКАНСИИ
+/* НАПРАВЛЕНИЯ И ВАКАНСИИ
    cat   — ключ направления из DIRECTIONS
    facts — 2–3 крупные цифры в карточке: { b: 'крупно', s: 'подпись' }
    hot: true — красная карточка на две колонки (приоритетная вакансия)
@@ -1878,97 +1578,8 @@ const VACANCIES = [
   // { cat: 'cosmo', title: 'Косметолог', text: '…', facts: [{ b: '…', s: '…' }], url: () => 'cosmetologist.html' },
 ];
 
-/* ================================================================
-   ЦЕНТРЫ КРАСОТЫ (названия — как принято в компании)
-   ================================================================ */
-const SALONS = [
-  { area: 'Рублёвка',    name: 'Барвиха Luxury Village', short: 'Рублёво-Успенское ш., 114', addr: 'Рублёво-Успенское шоссе, 114', img: 'salons/barvikha-photo-1.jpg' },
-  { area: 'Рублёвка',    name: 'Жуковка', short: 'Рублёво-Успенское ш., 204',          text: 'Арт-директор — Альберто Санвидо. Постоянные клиенты из соседних посёлков.', addr: 'Рублёво-Успенское шоссе, 204', img: 'salons/zhukovka-1.jpg' },
-  { area: 'Новая Рига',  name: 'Юнимолл', short: 'Новорижское ш., 6 км',          text: 'Арт-директор — Робертино Роди. Коттеджные посёлки Новорижского направления.', addr: 'Новорижское шоссе, 6 км от МКАД', img: 'salons/unimall-1.jpg' },
-  { area: 'Кутузовский', name: 'ТЦ Времена года', short: 'Кутузовский проспект',  text: 'Арт-директор — Джузеппе Кастальди. Один из самых статусных адресов Москвы.', addr: 'Кутузовский проспект, 48', img: 'salons/vremena-photo-1.jpg' },
-  { area: 'Центр',       name: 'Лотте Отель', short: 'Новинский бульвар, 8/2',      text: 'Постояльцы пятизвёздочного отеля и жители Арбата, Хамовников, Пресни.', addr: 'Новинский бульвар, 8/2', img: 'salons/lotte-1.jpg' },
-  { area: 'Центр',       name: 'БЦ ВЭБ РФ', short: 'Новинский бульвар, 31',        text: 'Деловой центр города: клиенты, которые ценят точность и время.', addr: 'Новинский бульвар, 31', img: 'salons/novinsky-photo-1.jpg' },
-  { area: 'Центр',       name: 'ТЦ BoscoVesna', short: 'Новый Арбат',    text: 'Арт-директор — Джампаоло Марини. Новый Арбат и соседние районы.', addr: 'Новый Арбат, 19, стр. 1', img: 'salons/vesna-1.jpg' }
-];
-
-/* ================================================================
-   МЕДИА (пути относительно MEDIA_BASE)
-   ================================================================ */
-const MEDIA = {
-  hero:  'media/press/photo-01.jpg',   // кадр кампании: без наложений и без обрезки
-  // Пресс-кампания 2026 (блок № 01). Добавить фото: { src: 'media/press/имя.jpg', caption: '…' }
-  // видео: { video: 'media/press/имя.mp4', poster: 'media/press/имя.jpg', caption: '…' }
-  press: [
-    { src: 'media/press/photo-01.jpg', caption: 'Декабрь 2025' },
-    { src: 'media/press/photo-02.jpg', caption: 'Февраль · март · апрель' },
-    { src: 'media/press/photo-03.jpg', caption: 'Май' },
-    { src: 'media/press/photo-04.jpg', caption: 'Июнь' },
-    { src: 'media/press/photo-05.jpg', caption: 'Июль' },
-    { src: 'media/press/photo-06.jpg', caption: 'Август' },
-    { src: 'media/press/photo-07.jpg', caption: 'Сентябрь' },
-    { src: 'media/press/photo-08.jpg', caption: 'Октябрь' },
-    { src: 'media/press/photo-09.jpg', caption: 'Ноябрь' },
-    { video: 'media/press/campaign-2026-film.mp4', poster: 'media/press/campaign-2026-film.jpg', caption: 'Фильм кампании' },
-    { video: 'brand/press-1.mp4', poster: 'brand/press-1.jpg', caption: 'Ролик кампании' },
-    { video: 'brand/press-2.mp4', poster: 'brand/press-2.jpg', caption: 'Ролик кампании' },
-    { video: 'brand/press-3.mp4', poster: 'brand/press-3.jpg', caption: 'Ролик кампании' }
-  ],
-  team: [
-    { src: 'team/team-moscow.jpg', caption: 'Команда Aldo Coppola' },
-    { src: 'team/team-salon.jpg', caption: 'Команда центра красоты' },
-    { src: 'team/master-at-work.jpg', caption: 'Мастер за работой' },
-    { video: 'team/training-novinsky.mp4', poster: 'team/training-novinsky.jpg', caption: 'Обучение окрашиванию с арт-директором, БЦ ВЭБ РФ' }
-  ],
-  comfort: [
-    { src: 'space/workplace-vremena.jpg', caption: 'Рабочие места, ТЦ Времена года' },
-    { src: 'guests/parallel-service.jpg', caption: 'Параллельный сервис' },
-    { src: 'space/workplace-zhukovka.jpg', caption: 'Зал, Жуковка' },
-    { src: 'guests/vip-vremena.jpg', caption: 'Кабинет, ТЦ Времена года' },
-    { src: 'space/wash-barvikha.jpg', caption: 'Мойки, Барвиха' },
-    { src: 'guests/cafe-zhukovka.jpg', caption: 'Кафе для клиентов, Жуковка' },
-    { src: 'space/workplace-unimall.jpg', caption: 'Рабочее место, Юнимолл' },
-    { src: 'guests/lounge-barvikha.jpg', caption: 'Зона ожидания, Барвиха' }
-  ],
-  life: [
-    { video: 'shows/yana-show-1.mp4', poster: 'shows/yana-show-1.jpg', caption: 'Aldo Coppola for YANA: показ и бэкстейдж' },
-    { src: 'shows/backstage.jpg', caption: 'Live-Show Chill Couture: бэкстейдж' },
-    { video: 'growth/milan-show.mp4', poster: 'growth/milan-show.jpg', caption: 'Live-Show новых коллекций в Милане' },
-    { src: 'shows/runway.jpg', caption: 'Live-Show Chill Couture: выход моделей' },
-    { src: 'history/covers-vogue.jpg', caption: 'Работы мастеров бренда в Vogue' },
-    { video: 'creative/barvikha-art.mp4', poster: 'creative/barvikha-art.jpg', caption: 'Арт-съёмка Aldo Coppola' },
-    { src: 'growth/teatro-lirico-show.jpg', caption: 'Accademia Aldo Coppola Live в Teatro Lirico' },
-    { video: 'shows/ref.mp4', poster: 'shows/ref.jpg', caption: '(REF) × Aldo Coppola: образы для спикеров' },
-    { src: 'academy/academy-cover.jpg', caption: 'Академия Aldo Coppola' }
-  ]
-};
-
-/* ---------------------------------------------------------------- */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-// пути, начинающиеся с media/ — собственная папка страницы; остальные — из лендинга v2
-const m = p => /^(https?:|media\/)/.test(p) ? p : MEDIA_BASE + p;
-const pad = n => String(n).padStart(2, '0');
-
-$('heroImg').src = m(MEDIA.hero);
-
-/* ---------- центры красоты: карточки ---------- */
-const isMoscow = center => ['Кутузовский', 'Центр'].includes(center.area);
-$('salonGrid').innerHTML = [
-  { title: 'Москва', centers: SALONS.filter(isMoscow).reverse() },
-  { title: 'Московская область', centers: SALONS.filter(center => !isMoscow(center)) }
-].map(group => `
-  <section class="career-center-group" aria-label="${esc(group.title)}">
-    <h3>${esc(group.title)}</h3>
-    ${group.centers.map(center => `
-      <details class="career-center" name="career-center">
-        <summary><span class="career-center-name">${esc(center.name)}</span><span class="career-center-location">${esc(center.short)}</span></summary>
-        <div class="career-center-body">
-          <img src="${esc(m(center.img))}" alt="${esc('Центр красоты Aldo Coppola: ' + center.name)}" loading="lazy">
-          <div><address>${esc(center.addr)}</address>${center.text ? '<p>' + esc(center.text) + '</p>' : ''}</div>
-        </div>
-      </details>`).join('')}
-  </section>`).join('');
-
 /* ---------- vacancies ---------- */
 const countIn = key => VACANCIES.filter(v => key === 'all' || v.cat === key).length;
 const labelOf = key => (DIRECTIONS.find(d => d.key === key) || {}).label || '';
@@ -2009,111 +1620,6 @@ setDir('all');
 $('dirs').innerHTML = DIRECTIONS.map(d => `<a href="#vacancies" data-k="${d.key}">${esc(d.label)}</a>`).join('');
 $('dirs').addEventListener('click', e => { const a = e.target.closest('a'); if (a) setDir(a.dataset.k); });
 
-/* cover: карточка приоритетной вакансии */
-const hot = VACANCIES.find(v => v.hot);
-if (hot){ $('heroCard').href = hot.url(); $('heroCard').querySelector('b').textContent = hot.title; }
-else $('heroCard').remove();
-
-/* ---------- carousel ---------- */
-const ICON_PHOTO = '<svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="5" y="12" width="38" height="28" rx="2"/><circle cx="24" cy="26" r="8"/><path d="M17 12l3-5h8l3 5"/></svg>';
-const ICON_VIDEO = '<svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="24" cy="24" r="19"/><path d="M20 16l12 8-12 8z"/></svg>';
-const TONES = [['#F4F4F5','#E9E9EC'],['#EFEFF1','#E0E0E4'],['#F4F4F5','#E3E3E6']];
-
-function hintsFor(el){
-  return (el.dataset.hints || '').split('|').filter(Boolean).map(h => {
-    const mm = h.match(/^([^:]+):\s*(.*)$/);
-    const hint = (mm ? mm[2] : h).trim();
-    return { placeholder: true, kind: mm ? mm[1].trim() : 'Фото', hint: hint.charAt(0).toUpperCase() + hint.slice(1) };
-  });
-}
-function itemsFor(el){
-  const list = (MEDIA[el.dataset.key] || []).map(it => Object.assign({}, it, {
-    src: it.src && m(it.src), video: it.video && m(it.video), poster: it.poster && m(it.poster)
-  }));
-  if (!list.length) return hintsFor(el);
-  return CONFIG.draft ? list.concat(hintsFor(el)) : list;
-}
-function slideHTML(it, i, n, clean){
-  if (it.placeholder){
-    const [a,b] = TONES[i % TONES.length];
-    return `<div class="slide" data-i="${i}" style="background:linear-gradient(160deg,${a},${b})">
-      <div class="ph"><span class="tag">${esc(it.kind)}</span><span class="n">${pad(i+1)} / ${pad(n)}</span>
-      ${/видео/i.test(it.kind) ? ICON_VIDEO : ICON_PHOTO}<span class="hint">${esc(it.hint)}</span></div></div>`;
-  }
-  if (clean){
-    const media = it.video
-      ? `<video src="${esc(it.video)}" ${it.poster ? `poster="${esc(it.poster)}"` : ''} muted loop playsinline preload="none"></video>`
-      : `<img src="${esc(it.src)}" alt="${esc(it.caption || '')}" loading="lazy">`;
-    return `<div class="slide" data-i="${i}"><div class="frame">${media}</div><div class="cap-b">${it.video ? '<em>▶ Видео</em>' : ''}<span>${esc(it.caption || '')}</span></div></div>`;
-  }
-  const cap = it.caption ? `<div class="cap">${esc(it.caption)}</div>` : '';
-  if (it.video) return `<div class="slide" data-i="${i}"><video src="${esc(it.video)}" ${it.poster ? `poster="${esc(it.poster)}"` : ''} muted loop playsinline preload="none"></video><span class="play"></span>${cap}</div>`;
-  return `<div class="slide" data-i="${i}"><img src="${esc(it.src)}" alt="${esc(it.caption || '')}" loading="lazy">${cap}</div>`;
-}
-const videoObserver = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
-  const v = e.target; if (e.isIntersecting){ const p = v.play(); if (p && p.catch) p.catch(()=>{}); } else v.pause();
-}), { threshold: .5 }) : null;
-
-function buildCarousel(el){
-  const items = itemsFor(el);
-  el.innerHTML = `<div class="track">${items.map((it,i)=>slideHTML(it,i,items.length,el.classList.contains('clean'))).join('')}</div>
-    <div class="cnav"><span class="count">01 / ${pad(items.length)}</span><span class="bar"><i></i></span>
-    <button type="button" class="arrow prev" aria-label="Назад">←</button>
-    <button type="button" class="arrow next" aria-label="Вперёд">→</button></div>`;
-  const track = el.querySelector('.track'), prev = el.querySelector('.prev'), next = el.querySelector('.next');
-  const count = el.querySelector('.count'), bar = el.querySelector('.bar i');
-  const step = () => { const s = track.querySelector('.slide'); return s ? s.getBoundingClientRect().width + 14 : track.clientWidth; };
-  prev.onclick = () => track.scrollBy({ left: -step(), behavior: 'smooth' });
-  next.onclick = () => track.scrollBy({ left: step(), behavior: 'smooth' });
-  const update = () => {
-    const max = track.scrollWidth - track.clientWidth;
-    const idx = Math.min(items.length - 1, Math.round(track.scrollLeft / step()));
-    count.textContent = `${pad(idx+1)} / ${pad(items.length)}`;
-    prev.disabled = track.scrollLeft <= 2; next.disabled = track.scrollLeft >= max - 2;
-    const vis = Math.min(1, track.clientWidth / track.scrollWidth);
-    bar.style.width = (vis * 100) + '%';
-    bar.style.left = (max > 0 ? (track.scrollLeft / max) * (1 - vis) * 100 : 0) + '%';
-  };
-  track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
-  addEventListener('resize', update); update();
-  track.querySelectorAll('video').forEach(v => videoObserver ? videoObserver.observe(v) : v.play());
-  track.addEventListener('click', e => { const s = e.target.closest('.slide'); if (s) openLightbox(items, +s.dataset.i); });
-}
-
-/* ---------- lightbox ---------- */
-const lb = $('lb'), lbs = $('lbs'), lbc = $('lbc');
-let lbItems = [], lbIdx = 0, lastFocus = null;
-function renderLB(){
-  const it = lbItems[lbIdx];
-  if (it.placeholder){
-    const [a,b] = TONES[lbIdx % TONES.length];
-    lbs.innerHTML = `<div class="ph-big" style="background:linear-gradient(160deg,${a},${b})"><div class="ph"><span class="tag">${esc(it.kind)}</span>${/видео/i.test(it.kind)?ICON_VIDEO:ICON_PHOTO}<span class="hint">${esc(it.hint)}</span></div></div>`;
-    lbc.textContent = 'Заглушка: добавьте файл в MEDIA';
-  } else if (it.video){
-    lbs.innerHTML = `<video src="${esc(it.video)}" ${it.poster ? `poster="${esc(it.poster)}"` : ''} controls autoplay playsinline></video>`;
-    lbc.textContent = it.caption || '';
-  } else {
-    lbs.innerHTML = `<img src="${esc(it.src)}" alt="${esc(it.caption || '')}">`;
-    lbc.textContent = it.caption || '';
-  }
-  const many = lbItems.length > 1 ? 'visible' : 'hidden';
-  $('lbp').style.visibility = many; $('lbn').style.visibility = many;
-}
-function openLightbox(items, i){ lastFocus = document.activeElement; lbItems = items; lbIdx = i; renderLB(); lb.classList.add('on'); document.body.style.overflow = 'hidden'; $('lbx').focus(); }
-function closeLightbox(){ lb.classList.remove('on'); lbs.innerHTML = ''; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
-function moveLB(d){ lbIdx = (lbIdx + d + lbItems.length) % lbItems.length; renderLB(); }
-$('lbx').onclick = closeLightbox; $('lbp').onclick = () => moveLB(-1); $('lbn').onclick = () => moveLB(1);
-lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
-document.addEventListener('keydown', e => {
-  if (!lb.classList.contains('on')) return;
-  if (e.key === 'Escape') closeLightbox(); if (e.key === 'ArrowLeft') moveLB(-1); if (e.key === 'ArrowRight') moveLB(1);
-});
-let tx = null;
-lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
-lb.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) moveLB(dx < 0 ? 1 : -1); tx = null; });
-
-document.querySelectorAll('.carousel').forEach(buildCarousel);
-
 /* ---------- mobile CTA, reveal ---------- */
 const mcta = $('mcta'), vac = $('vacancies');
 const onScroll = () => {
@@ -2127,66 +1633,6 @@ if ('IntersectionObserver' in window){
   document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; ro.observe(el); });
 } else document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
 
-/* ---------- draft markers ---------- */
-const dt = $('draftToggle');
-const setDraft = on => { document.body.classList.toggle('draft', on); dt.textContent = 'Пометки «уточнить»: ' + (on ? 'вкл' : 'выкл'); };
-if (!CONFIG.draft){ setDraft(false); dt.remove(); } else { setDraft(true); dt.onclick = () => setDraft(!document.body.classList.contains('draft')); }
-
-/* ---------- виртуальный тур ---------- */
-(() => {
-  const track = $('tourTrack'); if (!track) return;
-  const slides = [...track.querySelectorAll('.tr-slide')];
-  slides.forEach(s => { s.dataset.video = m('tour/' + s.dataset.file + '.mp4'); s.querySelector('img').src = m('tour/' + s.dataset.file + '.jpg'); });
-  const tabs = [...document.querySelectorAll('#tourTabs button')];
-  const prev = $('tourPrev'), next = $('tourNext');
-  let cur = 0;
-  const stopAll = except => slides.forEach(s => { const v = s.querySelector('video'); if (v && s !== except) v.pause(); });
-  function setActive(i){
-    cur = i;
-    slides.forEach((s, j) => s.classList.toggle('active', j === i));
-    tabs.forEach((b, j) => b.classList.toggle('on', j === i));
-    $('tourCount').textContent = pad(i + 1) + ' / ' + pad(slides.length);
-    prev.disabled = i === 0; next.disabled = i === slides.length - 1;
-  }
-  function goTo(i){
-    i = Math.max(0, Math.min(slides.length - 1, i));
-    const s = slides[i];
-    track.scrollTo({ left: s.offsetLeft - (track.clientWidth - s.clientWidth) / 2 });
-    setActive(i);
-  }
-  function play(s){
-    stopAll(s);
-    let v = s.querySelector('video');
-    if (!v){
-      v = document.createElement('video');
-      v.src = s.dataset.video; v.controls = true; v.playsInline = true; v.preload = 'auto';
-      v.poster = s.querySelector('img').src;
-      v.addEventListener('pause', () => s.classList.remove('playing'));
-      v.addEventListener('play', () => { stopAll(s); s.classList.add('playing'); });
-      v.addEventListener('ended', () => { s.classList.remove('playing'); const k = slides.indexOf(s); if (k < slides.length - 1) goTo(k + 1); });
-      s.querySelector('.tr-frame').appendChild(v);
-    }
-    const p = v.play(); if (p && p.catch) p.catch(() => {});
-  }
-  slides.forEach((s, i) => s.querySelector('.tr-frame').addEventListener('click', e => {
-    if (e.target.tagName === 'VIDEO') return;
-    if (i !== cur) goTo(i);
-    play(s);
-  }));
-  tabs.forEach((b, i) => b.addEventListener('click', () => goTo(i)));
-  prev.addEventListener('click', () => goTo(cur - 1));
-  next.addEventListener('click', () => goTo(cur + 1));
-  let st;
-  track.addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(() => {
-    const mid = track.scrollLeft + track.clientWidth / 2;
-    let best = 0, bd = 1e9;
-    slides.forEach((s, j) => { const d = Math.abs(s.offsetLeft + s.clientWidth / 2 - mid); if (d < bd){ bd = d; best = j; } });
-    if (best !== cur){ stopAll(null); setActive(best); }
-  }, 80); });
-  if ('IntersectionObserver' in window)
-    new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) stopAll(null); }), { threshold: 0 }).observe($('salons'));
-  setActive(0);
-})();
 </script>
 <script defer src="career-editorial.js"></script>
 <script src="/aldo-coppola-home-review/_ac/site.js" defer></script>
